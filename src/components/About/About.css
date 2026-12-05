@@ -6,11 +6,11 @@
 .about {
     display: flex;
     flex-direction: row;
-    height: clamp(310px, 64vw, 650px);
+    height: clamp(310px, 52vw, 650px);
     justify-content: center;
     align-items: center;
     min-height: 260px;
-    max-height: 650px;
+    max-height: 620px;
     gap: 2rem;
 }
 
@@ -28,7 +28,7 @@
     margin: clamp(0.3rem, 1vw, 1rem) 0;
     font-weight: 600;
     letter-spacing: -2px;
-    font-size: clamp(1.3rem, 4vw, 2.6rem);
+    font-size: clamp(1.25rem, 4vw, 2.6rem);
 }
 
 /* Left Side - Left part of the about page with picture and title */
@@ -54,30 +54,50 @@
 .about p {
     font-family: 'Gilroy', sans-serif;
     font-weight: 500;
-    font-size: clamp(0.6rem, 2vw, 1rem);
+    font-size: clamp(0.6rem, 2vw, 1.38rem);
 
     display: block;
-    padding-right: clamp(0rem, 5vw, 6rem);
+    padding-right: clamp(0rem, 3vw, 6rem);
 }
 
 .about__image-container {
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
     aspect-ratio: 1/1;
     width: 100%;
-    max-width: 350px;
+    min-height: 200px;
+    max-height: 400px;
     box-shadow: clamp(2px, 0.5vw, 5px) clamp(2px, 0.5vw, 5px) clamp(2px, 0.5vw, 4px) 0 rgba(0, 0, 0, 0.2);
-    border-right: 5px solid var(--app-theme-color);
+    border-right: 2px solid var(--app-theme-color);
     border-bottom: 3px solid var(--app-theme-color);
-    border-radius: 50%;
+    border-radius: 7.5%;
+    /* transform: translateY(10%); */
     overflow: hidden;
 }
 
-.about img {
-    width: 92%; /* Increases the size of the image */
+.about__image-container img,
+.about__portrait-video {
+    position: absolute;
+    inset: 0 auto 0 -20px;
+    width: calc(100% + 20px);
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.16);
+    transform-origin: left bottom;
+    translate: 20px 6px;
+    border: 1px solid #999;
+    pointer-events: none;
 }
 
+.about__portrait-video {
+    opacity: 0;
+}
+
+.about__portrait-video--playing {
+    opacity: 1;
+}
 /* Right Side - Right side of the about page with text */
 .about__right {
     display: flex;
@@ -90,6 +110,7 @@
     font-size: clamp(0.6rem, 2vw, 1.45rem);
     z-index: 0;
     opacity: 0;
+    transform: translateY(-4px);
 }
 .animate-about__right {
     animation: baseFadeInSlideLeft .7s ease-in-out;
@@ -99,38 +120,64 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 1rem;
-    gap: clamp(10px, 2vw, 20px);
+    margin-top: clamp(0.5rem, 1.9vw, 2rem);
+    gap: clamp(0px, 1.5vw, 10px);
 
 }
 
-@media (max-width: 412px) {
+/* Phone sizes */
+@media (max-width: 752px) {
     .about {
-        height: 330px;
+        gap: 1.5rem;
+    }
+}
+@media (max-width: 519px) {
+    .about {
+        gap: 1rem;
+    }
+}
+/* Put vid on top of text on phone sizes */
+@media (max-width: 494px) {
+    .about {
+        height: clamp(385px, 225vw, 595px);
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 0;
+        gap: 0.9rem;
+        padding: 0 30px;
+    }
+    .about__header {
+        display: none;
     }
     .about__left {
-        display: none;
-        width: clamp(120px, 70vw, 170px);
-        padding-top: 20px;
+        width: 100%;
         margin: 0;
+        height: auto;
         justify-content: center;
+    }
+    .about__image-container {
+        max-height: 250px;
+        border-radius: 12px;
+        box-shadow: 8px 8px 8px rgba(0, 0, 0, 0.3);
+        
+    }
+    .about__image-container img,
+    .about__portrait-video {   
+        width: 100%;
     }
     .about__right {
         width: 100%;
-        margin: 0;
-        padding: 0 20px;
+        height: auto;
+        margin-right: 0;
     }
     .about__subheader {
         
-        font-size: clamp(1.3rem, 9vw, 2rem);
+        font-size: clamp(1.6rem, 8vw, 2rem);
         margin: 10px 0;
     }
     .about p {
         font-size: clamp(0.8rem, 4.3vw, 1rem);
         margin: 0;
+        margin-bottom: 4px;
     }
 }

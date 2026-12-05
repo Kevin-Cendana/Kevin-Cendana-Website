@@ -3,16 +3,16 @@ import '../AppColors.css';
 import emailIcon from '../images/shared_images/email_icon.png';
 
 const buttonStyle = {
-    width: 'clamp(70px, 18.5vw, 165px)',
+    width: 'clamp(90px, 18.5vw, 158px)',
     backgroundColor: 'var(--app-theme-color)',
     boxShadow: '3px 4px 4px rgba(7, 57, 195, 0.25)',
     color: 'white',
     border: 'none',
     borderRadius: '30px',
-    padding: 'clamp(6px, 1.5vw, 12px) clamp(8px, 3vw, 18px)',
+    padding: 'clamp(7.5px, 1.2vw, 12px) clamp(7.5px, 2.5vw, 20px)',
     fontFamily: 'Gilroy',
     fontWeight: '600',
-    fontSize: 'clamp(6px, 1.4vw, 15.5px)',
+    fontSize: 'clamp(7.8px, 1.5vw, 15px)',
     textDecoration: 'none',
     cursor: 'pointer'
 };

@@ -3,7 +3,7 @@ import '../AppColors.css';
 import viewResumeIcon from '../images/shared_images/resume_icon.png';
 
 const buttonStyle = {
-    width: 'clamp(70px, 20vw, 165px)',
+    width: 'clamp(80px, 23vw, 165px)',
     backgroundColor: 'transparent',
     color: 'black',
     border: 'none',
@@ -11,9 +11,10 @@ const buttonStyle = {
     padding: 'clamp(6px, 1.5vw, 12px) clamp(8px, 3vw, 18px)',
     fontFamily: 'Gilroy',
     fontWeight: '600',
-    fontSize: 'clamp(6px, 1.4vw, 15.5px)',
+    fontSize: 'clamp(8px, 1.6vw, 15.5px)',
     textDecoration: 'none',
-    cursor: 'pointer'
+    cursor: 'pointer',
+    whiteSpace: 'nowrap',
 };
 
 const resumeIconStyle = {

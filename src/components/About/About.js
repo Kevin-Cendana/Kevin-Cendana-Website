@@ -11,8 +11,8 @@ import './About.css';         // Import CSS for this About component
 import '../../App.css';       // Import general App CSS
 import '../../AppColors.css';
 import '../../normalize.css'; // Import CSS to normalize styles across browsers
-import AboutPolaroidImageWebP from '../../images/about_images/kevin-art.webp'; // Import polaroid image
-import AboutPolaroidImagePNG from '../../images/about_images/kevin-art.png'; // Import polaroid image
+import AboutPortraitWebP from '../../images/about_images/kevin-still.webp';
+import AboutPortraitVideo from '../../images/about_images/kevin-lofi.mp4';
 import ContactMeButton from '../../shared/ContactMeButton';
 import ViewResumeButton from '../../shared/ViewResumeButton';
 
@@ -20,8 +20,18 @@ import ViewResumeButton from '../../shared/ViewResumeButton';
 function About() {
     const { isDarkMode } = useDarkMode();       // Retrieve dark mode state
     const aboutRef = useRef(null);              // Reference for the about section
-    const [supportsWebP, setSupportsWebP] = useState(false); // Check if browser supports WebP
+    const portraitVideoRef = useRef(null);
+    const playbackAttemptedRef = useRef(false);
     const [imageLoaded, setImageLoaded] = useState(false);   // Check if image is loaded
+    const [shouldLoadPortraitVideo, setShouldLoadPortraitVideo] = useState(false);
+    const [shouldPlayPortraitVideo, setShouldPlayPortraitVideo] = useState(false);
+    const [isPortraitVideoPlaying, setIsPortraitVideoPlaying] = useState(false);
+    const [portraitVideoFailed, setPortraitVideoFailed] = useState(false);
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => (
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ));
 
     // Check if different parts of the about section are in view
     const startAnimationAbout = useInView(aboutRef, {threshold: [0.25], sectionName: 'about'}) && imageLoaded;
@@ -48,36 +58,78 @@ function About() {
         'animate-about__right': startAnimationAbout, // Add animation if text is in view
         'dark-mode': isDarkMode             // Apply dark mode styling if enabled
     });
-    
-    // On mount: Detect WebP support
     useEffect(() => {
-        const testWebP = new Image();
-        testWebP.onload = testWebP.onerror = function () {
-            setSupportsWebP(testWebP.height === 2);
-        };
-        testWebP.src = 'data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACyAgCdASoCAAIALmk0mk0iIiIiIgBoSygABc6WWgAA/veff/0PP8bA//LwYAAA';
-    }, []);
-    const preloadImageSrc = supportsWebP ? AboutPolaroidImageWebP : AboutPolaroidImagePNG; // Preload WebP or PNG based on browser support 
-
-    // On mount: Dynamically preload images using a side effect
-    useEffect(() => {
-        if (preloadImageSrc) {
-            const link = document.createElement('link');
-            link.rel = 'preload';
-            link.as = 'image';
-            link.href = preloadImageSrc;
-            document.head.appendChild(link);
-
-            // Create an image element to check if the image is loaded
-            const img = new Image();
-            img.onload = () => {
-                setImageLoaded(true); // Set to true once image is loaded
-            };
-            img.src = preloadImageSrc;
-
-            return () => document.head.removeChild(link);
+        if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+            return undefined;
         }
-    }, [preloadImageSrc]);
+
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const updateMotionPreference = (event) => setPrefersReducedMotion(event.matches);
+
+        if (motionPreference.addEventListener) {
+            motionPreference.addEventListener('change', updateMotionPreference);
+            return () => motionPreference.removeEventListener('change', updateMotionPreference);
+        }
+
+        motionPreference.addListener(updateMotionPreference);
+        return () => motionPreference.removeListener(updateMotionPreference);
+    }, []);
+
+    useEffect(() => {
+        if (prefersReducedMotion || shouldLoadPortraitVideo || !aboutRef.current ||
+            typeof IntersectionObserver === 'undefined') {
+            return undefined;
+        }
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                setShouldLoadPortraitVideo(true);
+                observer.disconnect();
+            }
+        }, { rootMargin: '250px' });
+
+        observer.observe(aboutRef.current);
+        return () => observer.disconnect();
+    }, [prefersReducedMotion, shouldLoadPortraitVideo]);
+
+    useEffect(() => {
+        if (prefersReducedMotion || !shouldLoadPortraitVideo || !aboutRef.current ||
+            typeof IntersectionObserver === 'undefined') {
+            return undefined;
+        }
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                setShouldPlayPortraitVideo(true);
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(aboutRef.current);
+        return () => observer.disconnect();
+    }, [prefersReducedMotion, shouldLoadPortraitVideo]);
+
+    useEffect(() => {
+        if (prefersReducedMotion || !shouldLoadPortraitVideo || !shouldPlayPortraitVideo ||
+            playbackAttemptedRef.current) {
+            return;
+        }
+
+        const video = portraitVideoRef.current;
+        if (!video) {
+            return;
+        }
+
+        playbackAttemptedRef.current = true;
+        try {
+            const playback = video.play();
+            if (playback) {
+                playback.catch(() => setPortraitVideoFailed(true));
+            }
+        } catch {
+            setPortraitVideoFailed(true);
+        }
+    }, [prefersReducedMotion, shouldLoadPortraitVideo, shouldPlayPortraitVideo]);
 
     // Render the About section
     return (
@@ -87,14 +139,39 @@ function About() {
                 {/* Left Side with polaroid image */}
                 <div className={aboutLeftClass}>
                     <div className="about__image-container">
-                        <img src={supportsWebP ? AboutPolaroidImageWebP : AboutPolaroidImagePNG} alt="Kevin" draggable="false"/>
+                        <img
+                            src={AboutPortraitWebP}
+                            alt=""
+                            draggable="false"
+                            onLoad={() => setImageLoaded(true)}
+                        />
+                        {!prefersReducedMotion && shouldLoadPortraitVideo && (
+                            <video
+                                ref={portraitVideoRef}
+                                data-testid="about-portrait-video"
+                                className={classNames('about__portrait-video', {
+                                    'about__portrait-video--playing': isPortraitVideoPlaying && !portraitVideoFailed
+                                })}
+                                src={AboutPortraitVideo}
+                                poster={AboutPortraitWebP}
+                                muted
+                                playsInline
+                                loop
+                                disablePictureInPicture
+                                disableRemotePlayback
+                                preload="none"
+                                aria-hidden="true"
+                                onPlaying={() => setIsPortraitVideoPlaying(true)}
+                                onError={() => setPortraitVideoFailed(true)}
+                            />
+                        )}
                     </div>
                 </div>
                 {/* Right Side with Typing Dots Animation */}
                 <div className={aboutRightClass}>
                     <h1 className={headerClass}>ABOUT ME</h1>
                     <h2 className={subheaderClass}>Hello! My name is Kevin.</h2>
-                    <p>I'm a software engineer that graduated from California State University, Sacramento. I'm currently working as a front-end developer, as I love the visual aspect of seeing projects come to life. In my free time, I still love to code projects for fun, as well as play games and grab boba with friends. Thank you for visiting my website!</p>
+                    <p>I'm a software engineer that graduated from California State University, Sacramento. I'm currently working as a front-end developer, as I love the visual aspect of seeing projects come to life. In my free time, I still love to code projects for fun, as well as play games and chat with friends. Thank you for visiting!</p>
                     <div class="button-wrapper">
                         <ContactMeButton />
                         <ViewResumeButton />
