@@ -88,7 +88,7 @@ function Home() {
                                 <p>I take pride in myself for writing clean and efficient code.</p>
                                 <p>I strive to make projects functional and visually appealing.</p>
                             </div>
-                            <div class="home__button-wrapper">
+                            <div className="home__button-wrapper">
                             <ContactMeButton />
                             <ViewResumeButton />
                         </div>

@@ -54,7 +54,9 @@ function App() {
               <Contact />
             </Suspense>
           </main>
-          <Footer />
+          <Suspense fallback={<div></div>}>
+            <Footer />
+          </Suspense>
         </div>
     </DarkModeProvider>
     </Router>

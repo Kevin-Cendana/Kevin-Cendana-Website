@@ -65,6 +65,7 @@
     align-items: center;
     justify-content: center;
     position: relative;
+    transform: translateY(clamp(2px, 1.5vw, 30px));
     aspect-ratio: 1/1;
     width: 100%;
     min-height: 200px;
@@ -77,8 +78,19 @@
     overflow: hidden;
 }
 
+.about__image-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #085efd;
+    mix-blend-mode: soft-light;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
 .about__image-container img,
 .about__portrait-video {
+    filter: saturate(0.8) hue-rotate(10deg) brightness(1.05);
     position: absolute;
     inset: 0 auto 0 -20px;
     width: calc(100% + 20px);
@@ -159,7 +171,7 @@
         max-height: 250px;
         border-radius: 12px;
         box-shadow: 8px 8px 8px rgba(0, 0, 0, 0.3);
-        
+        transform: none;
     }
     .about__image-container img,
     .about__portrait-video {   

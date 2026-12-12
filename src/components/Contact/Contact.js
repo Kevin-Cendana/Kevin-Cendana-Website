@@ -53,21 +53,21 @@ return (
                 <h2 className = {contactSubHeaderClass}>Feel free to say hello! I'll get back to you as soon as possible. </h2>
                 <div className = "contact-info-container">
                     <img src={phoneIcon} alt="phone icon" className="contact-icon"/>
-                    <div class="contact-info-text">
+                    <div className="contact-info-text">
                         <h3>Contact Me</h3>
                         <h3>(209) 855 - 1597</h3>
                     </div>
                 </div>
                 <div className = "contact-info-container">
                     <img src={globeIcon} alt="globe icon" className="contact-icon"/>
-                    <div class="contact-info-text">
+                    <div className="contact-info-text">
                         <h3>Kevin Cendana</h3>
                         <h3>Rancho Cordova, CA</h3>
                     </div>
                 </div>
                 <div className = "contact-info-container">
                     <img src={mailIcon} alt="mail icon" className="contact-icon"/>
-                    <div class="contact-info-text">
+                    <div className="contact-info-text">
                         <h3>E-Mail</h3>
                         <h3>kevincendana@outlook.com</h3>
                     </div>
@@ -87,7 +87,7 @@ return (
                 <label htmlFor="message">Message</label>
                 <textarea id="message" name="message" className="contact-form-message" placeholder="" required></textarea>
                 <div className="h-captcha" data-captcha="true"></div>
-                <button className="contact-submit-button" type="submit">SEND MESSAGE<img class = "send-arrow" src={arrowIcon} alt='send-icon'></img></button>
+                <button className="contact-submit-button" type="submit">SEND MESSAGE<img className="send-arrow" src={arrowIcon} alt='send-icon'></img></button>
                 </form>
                 <script src="https://web3forms.com/client/script.js" async defer></script>
             </div>

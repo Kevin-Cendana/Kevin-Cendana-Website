@@ -227,7 +227,7 @@ function Projects() {
     return (
         <section className="projects" id="projects" ref = {projectsRef}>
             <div className={projectsTop}>
-                <div class="col-wrapper">
+                <div className="col-wrapper">
                     <h1 className = "projects__header"> MY PORTFOLIO </h1>
                     <h2 className = "projects__subheader"> Check out my latest work</h2>
                 </div>

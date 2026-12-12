@@ -172,7 +172,7 @@ function About() {
                     <h1 className={headerClass}>ABOUT ME</h1>
                     <h2 className={subheaderClass}>Hello! My name is Kevin.</h2>
                     <p>I'm a software engineer that graduated from California State University, Sacramento. I'm currently working as a front-end developer, as I love the visual aspect of seeing projects come to life. In my free time, I still love to code projects for fun, as well as play games and chat with friends. Thank you for visiting!</p>
-                    <div class="button-wrapper">
+                    <div className="button-wrapper">
                         <ContactMeButton />
                         <ViewResumeButton />
                     </div>
