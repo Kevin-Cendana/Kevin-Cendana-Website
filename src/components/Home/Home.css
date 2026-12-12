@@ -125,8 +125,8 @@
 
 .home__text-alias p {
     margin-top: 0.5rem;
-    line-height: 1;
-    font-size: clamp(0.4rem, 1.6vw, 1rem);
+    line-height: clamp(0rem, 1.7vw, 1.35rem);
+    font-size: clamp(0.42rem, 1.62vw, 1rem);
 }
 
 .home__button-wrapper {
@@ -141,7 +141,8 @@
     .home {
         flex-direction: column;
         justify-content: center;
-        height: 608px;
+        /* height: 608px; */
+        height: clamp(530px, 161vw, 600px);
     }
     .home__top {
         height: 100%;
@@ -180,6 +181,7 @@
         width: 100%;
         text-wrap: wrap;
         margin-left: 0;
-        font-size: clamp(0.5rem, 2.7vw, 1rem);
+        line-height: clamp(0rem, 3vw, 1.8rem);
+        font-size: clamp(0.6rem, 3vw, 1rem);
     }
 }
