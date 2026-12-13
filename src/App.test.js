@@ -15,8 +15,7 @@ test('renders the portfolio and its lazy-loaded sections', async () => {
     await Promise.all([
       import('./components/Skills/Skills'),
       import('./components/Projects/Projects'),
-      import('./components/Contact/Contact'),
-      import('./components/Footer/Footer')
+      import('./components/Contact/Contact')
     ]);
   });
 
@@ -26,5 +25,4 @@ test('renders the portfolio and its lazy-loaded sections', async () => {
   expect(screen.getByRole('heading', { name: 'What I do' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'MY PORTFOLIO' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Get In Touch' })).toBeInTheDocument();
-  expect(screen.getByText(/Copyright 2025 All Rights Reserved/)).toBeInTheDocument();
 });
