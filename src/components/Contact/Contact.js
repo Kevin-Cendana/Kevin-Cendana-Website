@@ -62,7 +62,7 @@ return (
                     <img src={globeIcon} alt="globe icon" className="contact-icon"/>
                     <div className="contact-info-text">
                         <h3>Kevin Cendana</h3>
-                        <h3>Rancho Cordova, CA</h3>
+                        <h3>Bay Area, CA</h3>
                     </div>
                 </div>
                 <div className = "contact-info-container">
