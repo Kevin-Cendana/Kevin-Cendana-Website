@@ -3,7 +3,7 @@
 //--------------------------------------------------------------------------------------//
 
 // Libraries & Files
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import useInView from '../../hooks/useInView'; 
 import { useDarkMode } from '../../shared/DarkModeToggle/DarkModeContext';
 import classNames from 'classnames';
@@ -134,6 +134,7 @@ const project_data = [
 
 function Projects() {
     const { isDarkMode } = useDarkMode();
+    const [flippedProjects, setFlippedProjects] = useState({});
     const projectsRef = useRef(null);           // Ref to play animations when Projects section is in view
     const isProjectsInView = useInView(projectsRef, { threshold:[0.18], sectionName: "projects"});    //
     const projectsTop = classNames({
@@ -236,14 +237,30 @@ function Projects() {
             <div className={projectsCarousel}ref={carouselRef}>
                 {project_data.map((project, index) => (
                     <div key={index} className="project-item">
-                        {project.mainMedia.endsWith('.mp4') ? (
-                            <video aria-label="This video has no audio." playsInline autoPlay muted loop controls={false} className="project-media">
-                                <source src={project.mainMedia} type="video/mp4" />
-                                Your browser does not support the video tag.
-                            </video>
-                        ) : (
-                            <img src={project.mainMedia} alt={project.title} className="project-media" draggable='false' />
-                        )}
+                        <button
+                            type="button"
+                            className={`project-media-flipper${flippedProjects[index] ? ' is-flipped' : ''}`}
+                            aria-label={`${flippedProjects[index] ? 'Show media' : 'Show details'} for ${project.title}`}
+                            aria-pressed={Boolean(flippedProjects[index])}
+                            onClick={() => setFlippedProjects((current) => ({
+                                ...current,
+                                [index]: !current[index],
+                            }))}
+                        >
+                            <span className="project-media-flipper-inner">
+                                <span className="project-media-front">
+                                    {project.mainMedia.endsWith('.mp4') ? (
+                                        <video aria-label="This video has no audio." playsInline autoPlay muted loop controls={false} className="project-media">
+                                            <source src={project.mainMedia} type="video/mp4" />
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    ) : (
+                                        <img src={project.mainMedia} alt={project.title} className="project-media" draggable="false" />
+                                    )}
+                                </span>
+                                <span className="project-media-back" aria-hidden="true" />
+                            </span>
+                        </button>
                         <div className="project-item-bottom">
                             <a href={project.githubLink} target="_blank" rel="noopener noreferrer">
                                 <img src={githubIcon} alt="GitHub" className="github-icon" />
