@@ -51,6 +51,16 @@
     opacity: 1; /* No animation for carousel, it's buggy*/
 }
 
+@media (min-width: 561px) {
+    .projects-carousel {
+        padding-bottom: 26px;
+    }
+
+    .project-item-bottom {
+        margin-top: 10px;
+    }
+}
+
 /* Scrollbar styles for WebKit browsers (Chrome, Safari) */
 .projects-carousel::-webkit-scrollbar {
     height: 12px; /* Adjust the height of the scrollbar */
@@ -93,7 +103,8 @@
     perspective: 1000px;
 }
 
-.project-media-flipper:focus-visible {
+.project-media-front:focus-visible,
+.project-media-back-toggle:focus-visible {
     outline: 3px solid var(--app-theme-color);
     outline-offset: 4px;
 }
@@ -101,6 +112,8 @@
 .project-media-flipper-inner {
     display: block;
     position: relative;
+    width: 100%;
+    aspect-ratio: 27 / 26;
     transform-style: preserve-3d;
     transition: transform 0.6s ease;
 }
@@ -121,21 +134,138 @@
 }
 
 .project-media-front {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
     overflow: hidden;
 }
 
 .project-media-back {
+    display: flex;
     position: absolute;
     inset: 0;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(.8rem, 2.1vw, 1.2rem);
+    overflow-y: auto;
     transform: rotateY(180deg);
     background: #f1f1f1;
+    color: #333;
+    font-family: "Gilroy", sans-serif;
+    font-weight: 500;
+    font-size: clamp(0.68em, 2.1vw, 1.05rem);
+    line-height: 1.4;
+    text-align: left;
+}
+
+.project-media-back-toggle {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.project-media-back-content {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100%;
+    pointer-events: none;
+}
+
+.project-description {
+    display: block;
+    width: 100%;
+}
+
+.project-media-divider {
+    display: block;
+    width: 85%;
+    height: 0;
+    margin: auto auto clamp(0.55rem, 0.8vw, 0.7rem);
+    border-top: 1px solid #c8c8c8;
+}
+
+.project-media-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    width: 100%;
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.project-source-link,
+.project-live-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1rem;
+    color: #000;
+    text-decoration: none;
+    pointer-events: auto;
+}
+
+.project-live-link {
+    color: var(--app-theme-color);
+}
+
+.project-source-link {
+    gap: 6px;
+}
+
+.project-source-link:hover,
+.project-live-link:hover {
+    text-decoration: underline;
+}
+
+.project-source-link:focus-visible,
+.project-live-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.project-source-icon,
+.project-link-arrow {
+    display: block;
+    flex: 0 0 auto;
+    width: 0.85em;
+    height: 0.85em;
+}
+
+.project-link-separator {
+    margin: 0 4px;
+    color: #777;
+    pointer-events: none;
 }
 
 .project-media {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--project-media-x, 50%) var(--project-media-y, 50%);
     border-radius: 0.5rem;
+}
+
+.project-media-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .project-title {
@@ -152,12 +282,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-}
-
-.projects .github-icon {
-    display: flex;
-    width: clamp(20px, 3vw, 30px);
-    margin: 0 10px 0 10px;
+    justify-content: flex-start;
 }
 
 .projects .github-button {
@@ -169,15 +294,27 @@
     .project-media-flipper {
         width: 220px;
     }
+    .project-media-links {
+        font-size: 0.72rem;
+    }
 }
 @media (max-width: 700px) {
     .project-media-flipper {
         width: 200px;
     }
+    .project-media-links {
+        font-size: 0.68rem;
+    }
+    .project-media-back {
+        padding: 0.8rem;
+    }
 }
 @media (max-width: 620px) {
     .project-media-flipper {
         width: 180px;
+    }
+    .project-media-links {
+        font-size: 0.62rem;
     }
 }
 @media (max-width: 540px) {
@@ -192,11 +329,14 @@
     .projects-carousel {
         flex-direction: column;
     }
-    .project-item-bottom {
-        margin-left: 50px;
-    }
     .project-media-flipper {
         width: 250px;
+    }
+    .project-media-links {
+        font-size: 0.82rem;
+    }
+    .project-media-back {
+        font-size: 1rem;
     }
     .projects .github-button {
         display: none !important;

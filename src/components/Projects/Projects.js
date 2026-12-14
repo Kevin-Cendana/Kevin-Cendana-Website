@@ -17,6 +17,8 @@ import datafestWebp from '../../images/projects_images/slideshow_images/datafest
 import bullseyeWebp from '../../images/projects_images/slideshow_images/bullseye.webp';
 import sgkcWebp from '../../images/projects_images/slideshow_images/sgkc.webp';
 import dreamarcadesWebp from '../../images/projects_images/slideshow_images/da-am.webp';
+import savedSavoredWebp from '../../images/projects_images/slideshow_images/sns.webp';
+import seaPacWebp from '../../images/projects_images/slideshow_images/spe.webp';
 
 // Slideshow videos in mp4 format - Optimized for faster loading
 import lyriclinkMp4 from '../../images/projects_images/slideshow_images/lyric_link.mp4';
@@ -29,39 +31,60 @@ import datafestPng from '../../images/projects_images/slideshow_images/datafest.
 import bullseyePng from '../../images/projects_images/slideshow_images/bullseye.png';
 import sgkcPng from '../../images/projects_images/slideshow_images/sgkc.png';
 import dreamarcadesPng from '../../images/projects_images/slideshow_images/da-am.png';
+import savedSavoredPng from '../../images/projects_images/slideshow_images/sns.png';
+import seaPacPng from '../../images/projects_images/slideshow_images/spe.png';
 
 // Array of slides to use for slideshow pictures
 const project_data = [
-    { 
+    {
+        backupMedia: seaPacPng,
+        mainMedia: seaPacWebp,
+        title: "Sea Pac Engineering",
+        subtitle: "Contract Website",
+        githubLink: "",
+        liveDemoLink: "https://seapaceng.com/",
+        description: "A corporate website completed as a contractor, including layout refinements, image optimization, cross-browser testing, and production deployment.",
+    },
+    {
+        backupMedia: dreamarcadesPng,
+        mainMedia: dreamarcadesWebp,
+        title: "DreamArcades",
+        subtitle: "Work Website",
+        githubLink: "https://github.com/Kevin-Cendana/DreamArcades-Affiliate-Marketing",
+        liveDemoLink: "https://www.dreamarcades.com/affiliate-marketing.php",
+        description: "A responsive affiliate marketing page I designed and developed for my web development job at DreamArcades.",
+        mediaPositionX: "30%",
+        mediaPositionY: "60%",
+
+    },
+    {
+        backupMedia: attempowherPng,
+        mainMedia: attempowherWebp,
+        title: "AT&T 5G",
+        subtitle: "Website",
+        githubLink: "https://github.com/Kevin-Cendana/Hackathon-ATT-EmpowHer",
+        liveDemoLink: "https://attempowherhackathon.netlify.app/",
+        description: "An interactive website showcasing 5G services, featuring a location-based store finder and live news feed.",
+
+    },
+    {
+        backupMedia: savedSavoredPng,
+        mainMedia: savedSavoredWebp,
+        title: "Saved & Savored",
+        subtitle: "Restaurant App",
+        githubLink: "",
+        liveDemoLink: "https://savednsavored.com",
+        description: "A restaurant discovery app featuring 5,000+ listings, distance-based filtering, personalized saved lists, and randomized choices.",
+        mediaPositionX: "40%",
+    },
+    {
         // videoWebp: lyriclinkWebp,
         mainMedia: lyriclinkMp4,
         title: "Lyric Link",
         subtitle: "App Demo",
         githubLink: "https://github.com/Kevin-Cendana/Hackathon-SacHacks-2023",
-        description: (
-            <span> 
-                <a href="https://sachacks.io" target="_blank" rel="noopener noreferrer">SacHacks 2023:</a>{" "}
-                A full stack application using Billboard's API to replicate a music forum 
-                where people could discuss songs in the current Top 100.
-            </span>
-        ),
-    },
-
-    { 
-        backupMedia: attempowherPng,
-        mainMedia: attempowherWebp,
-        title: "AT&T 5G", 
-        subtitle: "Website",
-        githubLink: "https://github.com/Kevin-Cendana/Hackathon-ATT-EmpowHer",
-        description: (
-            <span> 
-            <a href="https://inside.att.jobs/empowherhackathon#subpage/welcome.io" target="_blank" rel="noopener noreferrer">AT&T EmpowHer:</a>{" "}
-            Deployed on Netlify, the <a href="https://attempowherhackathon.netlify.app/" target="_blank" rel="noopener noreferrer">website</a>{" "}
-            was made using HTML/CSS with JS to integrate GoogleMaps and News API.
-                
-        </span>
-        ),
-
+        liveDemoLink: "",
+        description: "A full-stack music forum for Billboard's Top 100, where I developed the frontend and integrated it with the backend.",
     },
     {
         backupMedia: sgkcPng,
@@ -69,12 +92,8 @@ const project_data = [
         title: "SGK Church",
         subtitle: "Website",
         githubLink: "https://github.com/Kevin-Cendana/Sacramento-Glory-Korean-Church-Website",
-        description: (
-            <span>
-            <a href="https://sacglorychurch.org" target="_blank" rel="noopener noreferrer">Sacramento Glory Korean Church:</a>{" "}<br></br>
-            For my capstone project, I worked with a team of 8 to create a full stack Church website for a local pastor. 
-            </span>
-        ),
+        liveDemoLink: "",
+        description: "A full-stack church website featuring bilingual content, sermon recordings, photo galleries, and an authenticated admin dashboard.",
     },
 
 
@@ -85,7 +104,8 @@ const project_data = [
         title: "Maplestory",
         subtitle: "App Demo",
         githubLink: "https://github.com/Kevin-Cendana/Byte-Sized-Projects",
-        description: "To practice Flutter and its widgets, states, and frame animations, I replicated the core gameplay loop of one of my favorite childhood games, Maplestory.",
+        liveDemoLink: "",
+        description: "A mobile game prototype featuring character movement, sprite animations, enemy behavior, and basic combat mechanics.",
     },
 
     { 
@@ -94,7 +114,8 @@ const project_data = [
         title: "Invaded Space",
         subtitle: "Game Jam",
         githubLink: "https://github.com/Kevin-Cendana/Byte-Sized-Projects",
-        description: "My contribution to a Game Jam session in Video Game Development Club! Our goal was to create a tower defense game, where I was in charge of programming player & enemy units as well as projectile logic.", 
+        liveDemoLink: "",
+        description: "A tower defense game jam project where I programmed player and enemy units, projectiles, and combat logic.",
     },
     { 
         backupMedia: datafestPng, 
@@ -102,13 +123,8 @@ const project_data = [
         title: "DataFest",
         subtitle: "Big Data",
         githubLink: "https://github.com/Kevin-Cendana/Hackathon-DataFest-2023",
-        description: (
-            <span> 
-            <a href="https://ww2.amstat.org/education/datafest/" target="_blank" rel="noopener noreferrer">DataFest 2023:</a>{" "}
-            A competition where we made data visualizations based off of a huge dataset with 
-            200,000+ questions from clients for their lawyers.
-        </span>
-        ),
+        liveDemoLink: "",
+        description: "An analysis of over 200,000 legal inquiries using demographic data and visualizations to identify patterns in clients' needs.",
     },
     { 
         backupMedia: bullseyePng, 
@@ -116,19 +132,8 @@ const project_data = [
         title: "Bullseye",
         subtitle: "Mini Apps",
         githubLink: "https://github.com/Kevin-Cendana/Byte-Sized-Projects",
-        description: "To learn SwiftUI and try mobile app development for the first time, I made a series of apps using Swift UI including a sleep tracker, time converter, tip calculator, Word Scrabble, Guess the Flag, and this Bullseye game.",
-    },
-    { 
-        backupMedia: dreamarcadesPng,
-        mainMedia: dreamarcadesWebp,
-        title: "DreamArcades", 
-        subtitle: "Work Website",
-        githubLink: "https://github.com/Kevin-Cendana/DreamArcades-Affiliate-Marketing",
-        description: (
-            <span> 
-            </span>
-        ),
-
+        liveDemoLink: "",
+        description: "Fun sized iOS apps made to learn Swift, featuring a Bullseye game to test your accuracy.",
     },
 ];
 
@@ -167,6 +172,8 @@ function Projects() {
             webpSupported ? bullseyeWebp : bullseyePng,
             webpSupported ? sgkcWebp : sgkcPng,
             webpSupported ? dreamarcadesWebp : dreamarcadesPng,
+            webpSupported ? savedSavoredWebp : savedSavoredPng,
+            webpSupported ? seaPacWebp : seaPacPng,
             lyriclinkMp4,
             maplestoryMp4,
             invadedspaceMp4
@@ -237,34 +244,101 @@ function Projects() {
             <div className={projectsCarousel}ref={carouselRef}>
                 {project_data.map((project, index) => (
                     <div key={index} className="project-item">
-                        <button
-                            type="button"
+                        <div
                             className={`project-media-flipper${flippedProjects[index] ? ' is-flipped' : ''}`}
-                            aria-label={`${flippedProjects[index] ? 'Show media' : 'Show details'} for ${project.title}`}
-                            aria-pressed={Boolean(flippedProjects[index])}
-                            onClick={() => setFlippedProjects((current) => ({
-                                ...current,
-                                [index]: !current[index],
-                            }))}
+                            role="group"
+                            aria-label={`${project.title} project`}
                         >
                             <span className="project-media-flipper-inner">
-                                <span className="project-media-front">
+                                <button
+                                    type="button"
+                                    className="project-media-front"
+                                    aria-label={`Show details for ${project.title}`}
+                                    aria-hidden={Boolean(flippedProjects[index])}
+                                    tabIndex={flippedProjects[index] ? -1 : 0}
+                                    style={{
+                                        '--project-media-x': project.mediaPositionX || '50%',
+                                        '--project-media-y': project.mediaPositionY || '50%',
+                                    }}
+                                    onClick={() => setFlippedProjects((current) => ({
+                                        ...current,
+                                        [index]: !current[index],
+                                    }))}
+                                >
                                     {project.mainMedia.endsWith('.mp4') ? (
                                         <video aria-label="This video has no audio." playsInline autoPlay muted loop controls={false} className="project-media">
                                             <source src={project.mainMedia} type="video/mp4" />
                                             Your browser does not support the video tag.
                                         </video>
                                     ) : (
-                                        <img src={project.mainMedia} alt={project.title} className="project-media" draggable="false" />
+                                        <picture className="project-media-picture">
+                                            {project.backupMedia && (
+                                                <source srcSet={project.mainMedia} type="image/webp" />
+                                            )}
+                                            <img
+                                                src={project.backupMedia || project.mainMedia}
+                                                alt={project.title}
+                                                className="project-media"
+                                                draggable="false"
+                                            />
+                                        </picture>
                                     )}
-                                </span>
-                                <span className="project-media-back" aria-hidden="true" />
+                                </button>
+                                <div className="project-media-back" aria-hidden={!flippedProjects[index]}>
+                                    <button
+                                        type="button"
+                                        className="project-media-back-toggle"
+                                        aria-label={`Show media for ${project.title}`}
+                                        aria-describedby={`project-description-${index}`}
+                                        aria-pressed={Boolean(flippedProjects[index])}
+                                        tabIndex={flippedProjects[index] ? 0 : -1}
+                                        disabled={!flippedProjects[index]}
+                                        onClick={() => setFlippedProjects((current) => ({
+                                            ...current,
+                                            [index]: !current[index],
+                                        }))}
+                                    />
+                                    <div className="project-media-back-content">
+                                        <span id={`project-description-${index}`} className="project-description">
+                                            {project.description}
+                                        </span>
+                                        <span className="project-media-divider" role="separator" aria-hidden="true" />
+                                        <span className="project-media-links">
+                                            {project.githubLink && (
+                                                <a
+                                                    className="project-source-link"
+                                                    href={project.githubLink}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    tabIndex={flippedProjects[index] ? 0 : -1}
+                                                >
+                                                    <span>Source Code</span>
+                                                    <img src={githubIcon} alt="" className="project-source-icon" />
+                                                </a>
+                                            )}
+                                            {project.githubLink && project.liveDemoLink && (
+                                                <span className="project-link-separator" aria-hidden="true">·</span>
+                                            )}
+                                            {project.liveDemoLink && (
+                                                <a
+                                                    className="project-live-link"
+                                                    href={project.liveDemoLink}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    tabIndex={flippedProjects[index] ? 0 : -1}
+                                                >
+                                                    <span>Live Demo</span>
+                                                    <svg className="project-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                                        <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+                                                    </svg>
+                                                </a>
+                                            )}
+                                        </span>
+                                    </div>
+                                </div>
                             </span>
-                        </button>
+                        </div>
                         <div className="project-item-bottom">
-                            <a href={project.githubLink} target="_blank" rel="noopener noreferrer">
-                                <img src={githubIcon} alt="GitHub" className="github-icon" />
-                            </a>
                             <div className="project-text">
                                 <h3 className="project-title">{project.title}</h3>
                                 <p className="project-subtitle">{project.subtitle}</p>
