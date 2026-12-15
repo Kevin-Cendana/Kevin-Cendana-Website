@@ -148,3 +148,8 @@
         height: 920px;
     }
 }
+@media (max-width: 290px) {
+    .skills {
+        height: 1000px;
+    }
+}

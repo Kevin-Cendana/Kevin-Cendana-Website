@@ -10,6 +10,10 @@ import classNames from 'classnames';
 import './Projects.css';
 import githubIcon from '../../images/navigation_bar_images/github_icon.png';
 import GitHubButton from '../../shared/GitHubButton';
+import swipeAnimationGif from '../../images/projects_images/swipe_animation.gif';
+import swipeAnimationWebp from '../../images/projects_images/swipe_animation.webp';
+import tapAnimationGif from '../../images/projects_images/tap_animation.gif';
+import tapAnimationWebp from '../../images/projects_images/tap_animation.webp';
 
 // Slideshow images & video in webp format - Optimized for faster loading
 import attempowherWebp from '../../images/projects_images/slideshow_images/att_empowher.webp';
@@ -44,6 +48,7 @@ const project_data = [
         githubLink: "",
         liveDemoLink: "https://seapaceng.com/",
         description: "A corporate website completed as a contractor, including layout refinements, image optimization, cross-browser testing, and production deployment.",
+        technologies: ["HTML", "CSS", "JavaScript"],
     },
     {
         backupMedia: dreamarcadesPng,
@@ -53,6 +58,7 @@ const project_data = [
         githubLink: "https://github.com/Kevin-Cendana/DreamArcades-Affiliate-Marketing",
         liveDemoLink: "https://www.dreamarcades.com/affiliate-marketing.php",
         description: "A responsive affiliate marketing page I designed and developed for my web development job at DreamArcades.",
+        technologies: ["HTML", "CSS", "PHP"],
         mediaPositionX: "30%",
         mediaPositionY: "60%",
 
@@ -65,6 +71,7 @@ const project_data = [
         githubLink: "https://github.com/Kevin-Cendana/Hackathon-ATT-EmpowHer",
         liveDemoLink: "https://attempowherhackathon.netlify.app/",
         description: "An interactive website showcasing 5G services, featuring a location-based store finder and live news feed.",
+        technologies: ["HTML", "CSS", "JavaScript", "Google Maps API", "NewsAPI"],
 
     },
     {
@@ -75,6 +82,7 @@ const project_data = [
         githubLink: "",
         liveDemoLink: "https://savednsavored.com",
         description: "A restaurant discovery app featuring 5,000+ listings, distance-based filtering, personalized saved lists, and randomized choices.",
+        technologies: ["React", "Vite", "HTML", "CSS"],
         mediaPositionX: "40%",
     },
     {
@@ -85,6 +93,7 @@ const project_data = [
         githubLink: "https://github.com/Kevin-Cendana/Hackathon-SacHacks-2023",
         liveDemoLink: "",
         description: "A full-stack music forum for Billboard's Top 100, where I developed the frontend and integrated it with the backend.",
+        technologies: ["React", "Django", "Python", "CSS"],
     },
     {
         backupMedia: sgkcPng,
@@ -93,7 +102,8 @@ const project_data = [
         subtitle: "Website",
         githubLink: "https://github.com/Kevin-Cendana/Sacramento-Glory-Korean-Church-Website",
         liveDemoLink: "",
-        description: "A full-stack church website featuring bilingual content, sermon recordings, photo galleries, and an authenticated admin dashboard.",
+        description: "A full-stack church website with bilingual content, sermon recordings, photo galleries, and an authenticated dashboard.",
+        technologies: ["React", "Java", "Spring Boot", "DynamoDB", "AWS", "Docker"],
     },
 
 
@@ -106,6 +116,7 @@ const project_data = [
         githubLink: "https://github.com/Kevin-Cendana/Byte-Sized-Projects",
         liveDemoLink: "",
         description: "A mobile game prototype featuring character movement, sprite animations, enemy behavior, and basic combat mechanics.",
+        technologies: ["Flutter", "Dart"],
     },
 
     { 
@@ -116,6 +127,7 @@ const project_data = [
         githubLink: "https://github.com/Kevin-Cendana/Byte-Sized-Projects",
         liveDemoLink: "",
         description: "A tower defense game jam project where I programmed player and enemy units, projectiles, and combat logic.",
+        technologies: ["Unity", "C#"],
     },
     { 
         backupMedia: datafestPng, 
@@ -125,6 +137,7 @@ const project_data = [
         githubLink: "https://github.com/Kevin-Cendana/Hackathon-DataFest-2023",
         liveDemoLink: "",
         description: "An analysis of over 200,000 legal inquiries using demographic data and visualizations to identify patterns in clients' needs.",
+        technologies: ["Python", "Pandas", "NumPy", "Matplotlib", "Jupyter"],
     },
     { 
         backupMedia: bullseyePng, 
@@ -134,12 +147,16 @@ const project_data = [
         githubLink: "https://github.com/Kevin-Cendana/Byte-Sized-Projects",
         liveDemoLink: "",
         description: "Fun sized iOS apps made to learn Swift, featuring a Bullseye game to test your accuracy.",
+        technologies: ["Swift", "SwiftUI"],
     },
 ];
 
 function Projects() {
     const { isDarkMode } = useDarkMode();
     const [flippedProjects, setFlippedProjects] = useState({});
+    const [activeProjectIndex, setActiveProjectIndex] = useState(0);
+    const [hasSeenSwipeHint, setHasSeenSwipeHint] = useState(false);
+    const [areProjectHintsDismissed, setAreProjectHintsDismissed] = useState(false);
     const projectsRef = useRef(null);           // Ref to play animations when Projects section is in view
     const isProjectsInView = useInView(projectsRef, { threshold:[0.18], sectionName: "projects"});    //
     const projectsTop = classNames({
@@ -191,6 +208,52 @@ function Projects() {
     const carouselRef = useRef(null);
 
     useEffect(() => {
+        if (!isProjectsInView || areProjectHintsDismissed) return undefined;
+
+        const hintTimer = window.setTimeout(() => setAreProjectHintsDismissed(true), 8600);
+        return () => window.clearTimeout(hintTimer);
+    }, [areProjectHintsDismissed, isProjectsInView]);
+
+    const dismissSwipeHint = () => setHasSeenSwipeHint(true);
+
+    const handleCarouselScroll = () => {
+        const carousel = carouselRef.current;
+        if (!carousel) return;
+
+        const carouselLeft = carousel.getBoundingClientRect().left;
+        let closestIndex = 0;
+        let closestDistance = Number.POSITIVE_INFINITY;
+
+        Array.from(carousel.children).forEach((slide, index) => {
+            const distance = Math.abs(slide.getBoundingClientRect().left - carouselLeft);
+            if (distance < closestDistance) {
+                closestIndex = index;
+                closestDistance = distance;
+            }
+        });
+
+        setActiveProjectIndex(closestIndex);
+        if (window.matchMedia('(max-width: 560px)').matches) {
+            dismissSwipeHint();
+        }
+    };
+
+    const scrollToProject = (index) => {
+        const carousel = carouselRef.current;
+        const slide = carousel && carousel.children[index];
+        if (!carousel || !slide) return;
+
+        const carouselLeft = carousel.getBoundingClientRect().left;
+        const slideLeft = slide.getBoundingClientRect().left;
+        carousel.scrollTo({
+            left: carousel.scrollLeft + slideLeft - carouselLeft,
+            behavior: 'smooth',
+        });
+        setActiveProjectIndex(index);
+        dismissSwipeHint();
+    };
+
+    useEffect(() => {
         const carousel = carouselRef.current;
         let isDown = false;
         let startX;
@@ -237,13 +300,51 @@ function Projects() {
             <div className={projectsTop}>
                 <div className="col-wrapper">
                     <h1 className = "projects__header"> MY PORTFOLIO </h1>
-                    <h2 className = "projects__subheader"> Check out my latest work</h2>
+                    <div className="projects__subheader-row">
+                        <h2 className = "projects__subheader"> Check out my latest work</h2>
+                        <div
+                            className={classNames('projects-hints', {
+                                'is-fading': isProjectsInView && !areProjectHintsDismissed,
+                                'is-dismissed': areProjectHintsDismissed,
+                            })}
+                        >
+                            <div className="projects-tap-hint">
+                                {!hasSeenSwipeHint && (
+                                    <span className="projects-tap-animation" aria-hidden="true">
+                                        <picture>
+                                            <source srcSet={tapAnimationWebp} type="image/webp" />
+                                            <img src={tapAnimationGif} alt="" />
+                                        </picture>
+                                    </span>
+                                )}
+                                <span>tap for details</span>
+                            </div>
+                            <div className="projects-swipe-hint">
+                                {!hasSeenSwipeHint && (
+                                    <span className="projects-swipe-animation" aria-hidden="true">
+                                        <picture>
+                                            <source srcSet={swipeAnimationWebp} type="image/webp" />
+                                            <img src={swipeAnimationGif} alt="" />
+                                        </picture>
+                                    </span>
+                                )}
+                                <span>swipe to explore</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <GitHubButton />
             </div>
-            <div className={projectsCarousel}ref={carouselRef}>
+            <div
+                className={projectsCarousel}
+                ref={carouselRef}
+                role="region"
+                aria-label="Project carousel"
+                onScroll={handleCarouselScroll}
+                onTouchStart={dismissSwipeHint}
+            >
                 {project_data.map((project, index) => (
-                    <div key={index} className="project-item">
+                    <div key={index} id={`project-slide-${index}`} className="project-item">
                         <div
                             className={`project-media-flipper${flippedProjects[index] ? ' is-flipped' : ''}`}
                             role="group"
@@ -302,6 +403,15 @@ function Projects() {
                                         <span id={`project-description-${index}`} className="project-description">
                                             {project.description}
                                         </span>
+                                        {project.technologies && (
+                                            <span className="project-technologies" aria-label="Technologies used">
+                                                {project.technologies.map((technology) => (
+                                                    <span key={technology} className="project-technology-tag">
+                                                        {technology}
+                                                    </span>
+                                                ))}
+                                            </span>
+                                        )}
                                         <span className="project-media-divider" role="separator" aria-hidden="true" />
                                         <span className="project-media-links">
                                             {project.githubLink && (
@@ -345,6 +455,18 @@ function Projects() {
                             </div>
                         </div>
                     </div>
+                ))}
+            </div>
+            <div className="projects-mobile-pagination" role="group" aria-label="Choose a project">
+                {project_data.map((project, index) => (
+                    <button
+                        key={project.title}
+                        type="button"
+                        aria-label={`Go to ${project.title}`}
+                        aria-controls={`project-slide-${index}`}
+                        aria-current={activeProjectIndex === index ? 'true' : undefined}
+                        onClick={() => scrollToProject(index)}
+                    />
                 ))}
             </div>
         </section>
