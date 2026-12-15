@@ -155,7 +155,6 @@ function Projects() {
     const { isDarkMode } = useDarkMode();
     const [flippedProjects, setFlippedProjects] = useState({});
     const [activeProjectIndex, setActiveProjectIndex] = useState(0);
-    const [hasSeenSwipeHint, setHasSeenSwipeHint] = useState(false);
     const [areProjectHintsDismissed, setAreProjectHintsDismissed] = useState(false);
     const projectsRef = useRef(null);           // Ref to play animations when Projects section is in view
     const isProjectsInView = useInView(projectsRef, { threshold:[0.18], sectionName: "projects"});    //
@@ -214,8 +213,6 @@ function Projects() {
         return () => window.clearTimeout(hintTimer);
     }, [areProjectHintsDismissed, isProjectsInView]);
 
-    const dismissSwipeHint = () => setHasSeenSwipeHint(true);
-
     const handleCarouselScroll = () => {
         const carousel = carouselRef.current;
         if (!carousel) return;
@@ -233,9 +230,6 @@ function Projects() {
         });
 
         setActiveProjectIndex(closestIndex);
-        if (window.matchMedia('(max-width: 560px)').matches) {
-            dismissSwipeHint();
-        }
     };
 
     const scrollToProject = (index) => {
@@ -250,7 +244,6 @@ function Projects() {
             behavior: 'smooth',
         });
         setActiveProjectIndex(index);
-        dismissSwipeHint();
     };
 
     useEffect(() => {
@@ -309,25 +302,21 @@ function Projects() {
                             })}
                         >
                             <div className="projects-tap-hint">
-                                {!hasSeenSwipeHint && (
-                                    <span className="projects-tap-animation" aria-hidden="true">
-                                        <picture>
-                                            <source srcSet={tapAnimationWebp} type="image/webp" />
-                                            <img src={tapAnimationGif} alt="" />
-                                        </picture>
-                                    </span>
-                                )}
+                                <span className="projects-tap-animation" aria-hidden="true">
+                                    <picture>
+                                        <source srcSet={tapAnimationWebp} type="image/webp" />
+                                        <img src={tapAnimationGif} alt="" />
+                                    </picture>
+                                </span>
                                 <span>tap for details</span>
                             </div>
                             <div className="projects-swipe-hint">
-                                {!hasSeenSwipeHint && (
-                                    <span className="projects-swipe-animation" aria-hidden="true">
-                                        <picture>
-                                            <source srcSet={swipeAnimationWebp} type="image/webp" />
-                                            <img src={swipeAnimationGif} alt="" />
-                                        </picture>
-                                    </span>
-                                )}
+                                <span className="projects-swipe-animation" aria-hidden="true">
+                                    <picture>
+                                        <source srcSet={swipeAnimationWebp} type="image/webp" />
+                                        <img src={swipeAnimationGif} alt="" />
+                                    </picture>
+                                </span>
                                 <span>swipe to explore</span>
                             </div>
                         </div>
@@ -341,7 +330,6 @@ function Projects() {
                 role="region"
                 aria-label="Project carousel"
                 onScroll={handleCarouselScroll}
-                onTouchStart={dismissSwipeHint}
             >
                 {project_data.map((project, index) => (
                     <div key={index} id={`project-slide-${index}`} className="project-item">
