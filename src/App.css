@@ -139,11 +139,136 @@ main {
   align-items: center;
 }
 
+.deferred-section {
+  width: 100%;
+}
+
+.deferred-section-placeholder {
+  width: 100%;
+}
+
+.deferred-section-placeholder--skills {
+  height: clamp(740px, 70vw, 800px);
+  background-color: var(--app-light-mode-color);
+  border-bottom: clamp(1px, 0.5vw, 3.5px) solid rgb(239, 239, 239);
+}
+
+.deferred-section-placeholder--skills.dark-mode {
+  background-color: var(--app-dark-mode-color);
+  border-bottom-color: rgb(45, 45, 45);
+}
+
+.deferred-section-placeholder--projects {
+  height: clamp(380px, 72vw, 650px);
+  background-color: var(--app-light-mode-color);
+  border-bottom: clamp(1px, 0.5vw, 3.5px) solid rgb(230, 230, 230);
+}
+
+.deferred-section-placeholder--projects.dark-mode {
+  background-color: var(--app-dark-mode-color);
+  border-bottom-color: rgb(8, 8, 8);
+}
+
+.deferred-section-placeholder--contact {
+  height: clamp(530px, 50vw, 590px);
+  background-color: var(--app-theme-color);
+}
+
+.deferred-section-placeholder--contact.dark-mode {
+  background-color: rgb(21, 21, 21);
+}
+
+.deferred-section-placeholder--footer {
+  height: 3.2rem;
+}
+
 /* Sections - Containers for Home, Skills, About, Projects, Resume, Contact */
 section {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+}
+
+@media (max-width: 762px) {
+  .deferred-section-placeholder--skills {
+    height: 900px;
+  }
+}
+
+@media (max-width: 700px) {
+  .deferred-section-placeholder--projects {
+    height: auto;
+    min-height: clamp(480px, calc(23vw + 352px), 520px);
+  }
+
+  .deferred-section-placeholder--contact {
+    height: 890px;
+  }
+}
+
+@media (max-width: 560px) {
+  .deferred-section-placeholder--projects {
+    height: clamp(430px, calc(70vw + 180px), 575px);
+    min-height: clamp(430px, calc(70vw + 180px), 575px);
+  }
+}
+
+@media (max-width: 520px) {
+  .deferred-section-placeholder--skills {
+    height: 920px;
+  }
+}
+
+@media (max-width: 500px) {
+  .deferred-section-placeholder--skills {
+    height: 960px;
+  }
+}
+
+@media (max-width: 460px) {
+  .deferred-section-placeholder--skills {
+    height: 1000px;
+  }
+}
+
+@media (max-width: 430px) {
+  .deferred-section-placeholder--skills {
+    height: 970px;
+  }
+}
+
+@media (max-width: 400px) {
+  .deferred-section-placeholder--skills {
+    height: 900px;
+  }
+
+  .deferred-section-placeholder--contact {
+    height: 810px;
+  }
+}
+
+@media (max-width: 360px) {
+  .deferred-section-placeholder--skills {
+    height: 860px;
+  }
+}
+
+@media (max-width: 340px) {
+  .deferred-section-placeholder--skills {
+    height: 900px;
+  }
+}
+
+@media (max-width: 300px) {
+  .deferred-section-placeholder--skills {
+    height: 920px;
+  }
+}
+
+@media (max-width: 290px) {
+  .deferred-section-placeholder--skills {
+    height: 1000px;
+  }
 }
 
 /* Headers for all sections */
