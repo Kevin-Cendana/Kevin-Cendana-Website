@@ -151,6 +151,50 @@ const project_data = [
     },
 ];
 
+function ProjectVideo({ src, isActive }) {
+    const videoRef = useRef(null);
+    const [isInView, setIsInView] = useState(false);
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video) return undefined;
+
+        if (typeof IntersectionObserver === 'undefined') {
+            setIsInView(true);
+            return undefined;
+        }
+
+        const observer = new IntersectionObserver(([entry]) => {
+            setIsInView(entry.isIntersecting && entry.intersectionRatio >= 0.25);
+        }, { threshold: [0, 0.25] });
+
+        observer.observe(video);
+        return () => observer.disconnect();
+    }, []);
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (video && (!isActive || !isInView) && !video.paused) {
+            video.pause();
+        }
+    }, [isActive, isInView]);
+
+    return (
+        <video
+            ref={videoRef}
+            src={isActive && isInView ? src : undefined}
+            aria-label="This video has no audio."
+            playsInline
+            autoPlay={isActive && isInView}
+            muted
+            loop
+            controls={false}
+            preload="none"
+            className="project-media"
+        />
+    );
+}
+
 function Projects() {
     const { isDarkMode } = useDarkMode();
     const [flippedProjects, setFlippedProjects] = useState({});
@@ -170,40 +214,6 @@ function Projects() {
         'dark-mode': isDarkMode,
     });
 
-    // Function to check browser for WebP support
-    const supportsWebp = () => {
-        try {
-        return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
-        } catch (err) {
-        return false;
-        }
-    };  
-
-    // On mount, prefetch images and videos
-    useEffect(() => {
-        const webpSupported = supportsWebp(); 
-        const mediaToPrefetch = [
-            webpSupported ? attempowherWebp : attempowherPng,
-            webpSupported ? datafestWebp : datafestPng,
-            webpSupported ? bullseyeWebp : bullseyePng,
-            webpSupported ? sgkcWebp : sgkcPng,
-            webpSupported ? dreamarcadesWebp : dreamarcadesPng,
-            webpSupported ? savedSavoredWebp : savedSavoredPng,
-            webpSupported ? seaPacWebp : seaPacPng,
-            lyriclinkMp4,
-            maplestoryMp4,
-            invadedspaceMp4
-        ];
-
-        mediaToPrefetch.forEach((mediaPath) => {
-            const link = document.createElement('link');
-            link.rel = 'prefetch';
-            link.as = 'image'; // or 'video' for videos, adjust as necessary
-            link.href = mediaPath;
-            document.head.appendChild(link);
-        });
-    }, []); // Empty dependency array means this runs once on component mount
-    
     const carouselRef = useRef(null);
 
     useEffect(() => {
@@ -355,10 +365,10 @@ function Projects() {
                                     }))}
                                 >
                                     {project.mainMedia.endsWith('.mp4') ? (
-                                        <video aria-label="This video has no audio." playsInline autoPlay muted loop controls={false} className="project-media">
-                                            <source src={project.mainMedia} type="video/mp4" />
-                                            Your browser does not support the video tag.
-                                        </video>
+                                        <ProjectVideo
+                                            src={project.mainMedia}
+                                            isActive={index === activeProjectIndex}
+                                        />
                                     ) : (
                                         <picture className="project-media-picture">
                                             {project.backupMedia && (
@@ -368,6 +378,8 @@ function Projects() {
                                                 src={project.backupMedia || project.mainMedia}
                                                 alt={project.title}
                                                 className="project-media"
+                                                loading="lazy"
+                                                decoding="async"
                                                 draggable="false"
                                             />
                                         </picture>
