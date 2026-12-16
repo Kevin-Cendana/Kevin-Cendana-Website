@@ -191,6 +191,24 @@ p {
       font-weight: 300;
   }  
 
+.contact-me-button,
+.view-projects-button {
+  display: inline-block;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.contact-me-button:hover,
+.view-projects-button:hover {
+  transform: translate(2px, -2.5px);
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.18));
+}
+
+.contact-me-button:active,
+.view-projects-button:active {
+  transform: translate(0, 0);
+  filter: brightness(0.94) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+
 /* Animations */
 @keyframes baseFadeInSlideDown {
   from {

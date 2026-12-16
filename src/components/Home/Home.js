@@ -17,7 +17,7 @@ import lightModeHomeImagePng from '../../images/home_images/kc-no-bg.png';      
 import lightModeHomeImageWebp from '../../images/home_images/kc-no-bg.webp';        // Import normal mode image of me in webp format
 import heroBackground from '../../images/home_images/kc-hero-bg.png';                     // Import hero background image
 import ContactMeButton from '../../shared/ContactMeButton';
-import ViewResumeButton from '../../shared/ViewResumeButton';
+import ViewProjectsButton from '../../shared/ViewProjectsButton';
 
 function Home() {
     // States: Dark mode, check if Home in view, img based on dark mode, & webp support
@@ -90,7 +90,7 @@ function Home() {
                             </div>
                             <div className="home__button-wrapper">
                             <ContactMeButton />
-                            <ViewResumeButton />
+                            <ViewProjectsButton />
                         </div>
                         </div>
 

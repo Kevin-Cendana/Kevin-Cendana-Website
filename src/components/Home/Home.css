@@ -134,7 +134,7 @@
     align-items: flex-start;
     justify-content: flex-start;
     padding-top: clamp(10px, 3.5vw, 30px);
-    gap: clamp(10px, 2vw, 20px);
+    gap: clamp(0px, 1vw, 9px);
 }
 @media (max-width: 630px) {
     .home__left {

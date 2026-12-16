@@ -3,7 +3,7 @@ import '../AppColors.css';
 import emailIcon from '../images/shared_images/email_icon.png';
 
 const buttonStyle = {
-    width: 'clamp(90px, 18.5vw, 158px)',
+    width: 'clamp(90px, 17vw, 158px)',
     backgroundColor: 'var(--app-theme-color)',
     boxShadow: '3px 4px 4px rgba(7, 57, 195, 0.25)',
     color: 'white',

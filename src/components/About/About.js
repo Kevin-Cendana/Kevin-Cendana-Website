@@ -13,8 +13,6 @@ import '../../AppColors.css';
 import '../../normalize.css'; // Import CSS to normalize styles across browsers
 import AboutPortraitWebP from '../../images/about_images/kevin-still.webp';
 import AboutPortraitVideo from '../../images/about_images/kevin-lofi.mp4';
-import ContactMeButton from '../../shared/ContactMeButton';
-import ViewResumeButton from '../../shared/ViewResumeButton';
 
 // About Section Component
 function About() {
@@ -171,11 +169,9 @@ function About() {
                 <div className={aboutRightClass}>
                     <h1 className={headerClass}>ABOUT ME</h1>
                     <h2 className={subheaderClass}>Hello! My name is Kevin.</h2>
-                    <p>I'm a software engineer that graduated from California State University, Sacramento. I'm currently working as a front-end developer, as I love the visual aspect of seeing projects come to life. In my free time, I still love to code projects for fun, as well as play games and chat with friends. Thank you for visiting!</p>
-                    <div className="button-wrapper">
-                        <ContactMeButton />
-                        <ViewResumeButton />
-                    </div>
+                    <p>I'm a software engineer who graduated from California State University, Sacramento. I specialize in front-end development, as I've always enjoyed crunching numbers just as much as I love making things look pretty!</p>
+                    <p>Outside of work, I enjoy coding personal projects and spending time with friends. I especially love MMOs and RPGs.</p>
+                    <p>Thank you for visiting! ♡</p>
                 </div>
         </section>
     );
