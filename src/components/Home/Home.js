@@ -20,12 +20,11 @@ import ContactMeButton from '../../shared/ContactMeButton';
 import ViewProjectsButton from '../../shared/ViewProjectsButton';
 
 function Home() {
-    // States: Dark mode, check if Home in view, img based on dark mode, & webp support
+    // States: Dark mode, check if Home in view, and image based on dark mode
     const { isDarkMode } = useDarkMode();          // Get dark mode state
     const homeRef = useRef(null);                  // Create ref for home section
     const isHomeInView = useInView(homeRef, { sectionName: 'home'});
     const [imageSrc, setImageSrc] = useState(lightModeHomeImageWebp);
-    const [supportsWebP, setSupportsWebP] = useState(false); // Check if browser supports WebP
     
 
     // On error: Set imageSrc to PNG if WebP fails to load
@@ -37,30 +36,6 @@ function Home() {
     useEffect(() => {
         setImageSrc(lightModeHomeImageWebp);
     }, [isDarkMode]); // Dependency array, re-run effect when isDarkMode changes
-
-    // On mount: Detect WebP support
-    useEffect(() => {
-        const testWebP = new Image();
-        testWebP.onload = testWebP.onerror = function () {
-            setSupportsWebP(testWebP.height === 2);
-        };
-        testWebP.src = 'data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACyAgCdASoCAAIALmk0mk0iIiIiIgBoSygABc6WWgAA/veff/0PP8bA//LwYAAA';
-    }, []);
-    const preloadImageSrc = supportsWebP ? lightModeHomeImageWebp : lightModeHomeImagePng; // Preload WebP or PNG based on browser support 
-
-    // On mount: Dynamically preload images using a side effect
-    useEffect(() => {
-        if (preloadImageSrc) {
-            const link = document.createElement('link');
-            link.rel = 'preload';
-            link.as = 'image';
-            link.href = preloadImageSrc;
-            document.head.appendChild(link);
-
-            return () => document.head.removeChild(link);
-        }
-    }, [preloadImageSrc]);
-
 
     // Determine the class for text container based on states
     const textContainerClass = classNames({      
