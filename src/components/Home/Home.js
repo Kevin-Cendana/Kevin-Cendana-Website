@@ -15,7 +15,8 @@ import '../../normalize.css';                       // Import normalize.css for 
 // Images
 import lightModeHomeImagePng from '../../images/home_images/kc-no-bg.png';         // Import normal mode image of me
 import lightModeHomeImageWebp from '../../images/home_images/kc-no-bg.webp';        // Import normal mode image of me in webp format
-import heroBackground from '../../images/home_images/kc-hero-bg.png';                     // Import hero background image
+import heroBackgroundPng from '../../images/home_images/kc-hero-bg.png';
+import heroBackgroundWebp from '../../images/home_images/kc-hero-bg.webp';
 import ContactMeButton from '../../shared/ContactMeButton';
 import ViewProjectsButton from '../../shared/ViewProjectsButton';
 
@@ -25,11 +26,16 @@ function Home() {
     const homeRef = useRef(null);                  // Create ref for home section
     const isHomeInView = useInView(homeRef, { sectionName: 'home'});
     const [imageSrc, setImageSrc] = useState(lightModeHomeImageWebp);
+    const [heroBackgroundSrc, setHeroBackgroundSrc] = useState(heroBackgroundWebp);
     
 
     // On error: Set imageSrc to PNG if WebP fails to load
     const handleError = () => {
         setImageSrc(lightModeHomeImagePng);
+    }
+
+    const handleHeroBackgroundError = () => {
+        setHeroBackgroundSrc(heroBackgroundPng);
     }
 
     // On mount: Update imageSrc when isDarkMode changes
@@ -79,7 +85,8 @@ function Home() {
                     draggable="false">
                 </img>
                 {/* Hero background image */}
-                <img src={heroBackground}
+                <img src={heroBackgroundSrc}
+                    onError={handleHeroBackgroundError}
                     alt='Hero Background'
                     className={`hero-background ${isHomeInView ? 'animate-hero-background' : ''}`}
                     draggable="false">
