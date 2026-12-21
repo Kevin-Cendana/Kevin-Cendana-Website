@@ -80,6 +80,7 @@
     border-radius: 7.5%;
     /* transform: translateY(10%); */
     overflow: hidden;
+    filter: brightness(1.04) saturate(0.85) contrast(0.9);
 }
 
 .about__image-container::after {
@@ -88,13 +89,13 @@
     inset: 0;
     background: #085efd;
     mix-blend-mode: soft-light;
-    opacity: 0.25;
+    opacity: 0.35;
     pointer-events: none;
 }
 
 .about__image-container img,
 .about__portrait-video {
-    filter: saturate(0.8) hue-rotate(10deg) brightness(1.05);
+    /* filter: saturate(1) hue-rotate(360deg) brightness(1.12); */
     position: absolute;
     inset: 0 auto 0 -20px;
     width: calc(100% + 20px);

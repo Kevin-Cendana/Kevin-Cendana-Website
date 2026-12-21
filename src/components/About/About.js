@@ -12,7 +12,8 @@ import '../../App.css';       // Import general App CSS
 import '../../AppColors.css';
 import '../../normalize.css'; // Import CSS to normalize styles across browsers
 import AboutPortraitWebP from '../../images/about_images/kevin-still.webp';
-import AboutPortraitVideo from '../../images/about_images/kevin-lofi.mp4';
+import AboutPortraitVideoWebM from '../../images/about_images/kevin-lofi.webm';
+import AboutPortraitVideoMp4 from '../../images/about_images/kevin-lofi.mp4';
 
 // About Section Component
 function About() {
@@ -150,7 +151,6 @@ function About() {
                                 className={classNames('about__portrait-video', {
                                     'about__portrait-video--playing': isPortraitVideoPlaying && !portraitVideoFailed
                                 })}
-                                src={AboutPortraitVideo}
                                 poster={AboutPortraitWebP}
                                 muted
                                 playsInline
@@ -161,7 +161,10 @@ function About() {
                                 aria-hidden="true"
                                 onPlaying={() => setIsPortraitVideoPlaying(true)}
                                 onError={() => setPortraitVideoFailed(true)}
-                            />
+                            >
+                                <source src={AboutPortraitVideoWebM} type='video/webm; codecs="vp9, opus"' />
+                                <source src={AboutPortraitVideoMp4} type="video/mp4" />
+                            </video>
                         )}
                     </div>
                 </div>
