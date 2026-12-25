@@ -79,7 +79,7 @@ test('loads and plays the portrait inline when About enters view', async () => {
     expect(video).toHaveClass('about__portrait-video--playing');
 });
 
-test('keeps the WebP visible when the video fails', async () => {
+test('keeps the PNG visible when the video fails', async () => {
     renderAbout();
     intersect(observers[0]);
     await screen.findByTestId('about-portrait-video');
@@ -91,7 +91,7 @@ test('keeps the WebP visible when the video fails', async () => {
     expect(video).not.toHaveClass('about__portrait-video--playing');
 });
 
-test('keeps the WebP visible when playback is rejected', async () => {
+test('keeps the PNG visible when playback is rejected', async () => {
     HTMLMediaElement.prototype.play.mockRejectedValue(new Error('Playback blocked'));
     renderAbout();
     intersect(observers[0]);

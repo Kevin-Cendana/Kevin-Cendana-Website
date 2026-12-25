@@ -23,6 +23,8 @@ import sgkcWebp from '../../images/projects_images/slideshow_images/sgkc.webp';
 import dreamarcadesWebp from '../../images/projects_images/slideshow_images/da-am.webp';
 import savedSavoredWebp from '../../images/projects_images/slideshow_images/sns.webp';
 import seaPacWebp from '../../images/projects_images/slideshow_images/spe.webp';
+import ivoryAndWillowWebp from '../../images/projects_images/slideshow_images/ivory-and-willow.webp';
+import madeByMaiWebp from '../../images/projects_images/slideshow_images/made-by-mai.webp';
 
 // Slideshow videos in mp4 format - Optimized for faster loading
 import lyriclinkMp4 from '../../images/projects_images/slideshow_images/lyric_link.mp4';
@@ -37,9 +39,35 @@ import sgkcPng from '../../images/projects_images/slideshow_images/sgkc.png';
 import dreamarcadesPng from '../../images/projects_images/slideshow_images/da-am.png';
 import savedSavoredPng from '../../images/projects_images/slideshow_images/sns.png';
 import seaPacPng from '../../images/projects_images/slideshow_images/spe.png';
+import ivoryAndWillowPng from '../../images/projects_images/slideshow_images/ivory-and-willow.PNG';
+import madeByMaiPng from '../../images/projects_images/slideshow_images/made-by-mai.PNG';
 
 // Array of slides to use for slideshow pictures
 const project_data = [
+    {
+        backupMedia: ivoryAndWillowPng,
+        mainMedia: ivoryAndWillowWebp,
+        title: "Ivory & Willow",
+        subtitle: "Interior Design Website",
+        githubLink: "",
+        liveDemoLink: "https://ivoryandwillow.kevinpcendana.com/",
+        description: "An elegant, responsive interior design website showcasing the studio's aesthetic and services.",
+        mediaPositionX: "calc(55% + 1.2vw + 36px)",
+        mediaBackgroundColor: "#F6F5EE",
+        technologies: ["WordPress", "PHP", "HTML", "CSS", "LocalWP"],
+    },
+    {
+        backupMedia: madeByMaiPng,
+        mainMedia: madeByMaiWebp,
+        title: "made by mai",
+        subtitle: "Handmade Charm Boutique",
+        githubLink: "",
+        liveDemoLink: "https://made-by-mai.netlify.app/",
+        description: "A cute storefront for handcrafted charms featuring a filterable product catalog, playful branding, and a custom product inquiry interface.",
+        mediaPositionX: "calc(50% + 1.2vw + 30px)",
+        mediaBackgroundColor: "#FFF9F2",
+        technologies: ["Wix Headless", "Netlify"],
+    },
     {
         backupMedia: seaPacPng,
         mainMedia: seaPacWebp,
@@ -358,6 +386,7 @@ function Projects() {
                                     style={{
                                         '--project-media-x': project.mediaPositionX || '50%',
                                         '--project-media-y': project.mediaPositionY || '50%',
+                                        '--project-media-background': project.mediaBackgroundColor || 'transparent',
                                     }}
                                     onClick={() => setFlippedProjects((current) => ({
                                         ...current,

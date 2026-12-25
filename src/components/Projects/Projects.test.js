@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import Projects from './Projects';
 import { DarkModeContext } from '../../shared/DarkModeToggle/DarkModeContext';
 
@@ -92,6 +92,40 @@ describe('Projects media loading', () => {
         expect(projectImages.length).toBeGreaterThan(0);
         projectImages.forEach((image) => {
             expect(image).toHaveAttribute('loading', 'lazy');
+        });
+    });
+
+    test('shows each new project card with its live demo link', () => {
+        renderProjects();
+
+        const projects = [
+            {
+                title: 'Ivory & Willow',
+                url: 'https://ivoryandwillow.kevinpcendana.com/',
+                mediaPositionX: 'calc(55% + 1.2vw + 36px)',
+                mediaBackgroundColor: '#F6F5EE',
+                technologies: ['WordPress', 'PHP', 'HTML', 'CSS', 'LocalWP'],
+            },
+            {
+                title: 'made by mai',
+                url: 'https://made-by-mai.netlify.app/',
+                mediaPositionX: 'calc(50% + 1.2vw + 30px)',
+                mediaBackgroundColor: '#FFF9F2',
+                technologies: ['Wix Headless', 'Netlify'],
+            },
+        ];
+
+        projects.forEach(({ title, url, mediaPositionX, mediaBackgroundColor, technologies }) => {
+            const projectCard = screen.getByRole('group', { name: `${title} project` });
+            const mediaButton = within(projectCard).getByRole('button', { name: `Show details for ${title}` });
+
+            expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+            expect(mediaButton.style.getPropertyValue('--project-media-x')).toBe(mediaPositionX);
+            expect(mediaButton.style.getPropertyValue('--project-media-background')).toBe(mediaBackgroundColor);
+            fireEvent.click(mediaButton);
+            expect(within(projectCard).getByRole('link', { name: 'Live Demo' })).toHaveAttribute('href', url);
+            expect(Array.from(projectCard.querySelectorAll('.project-technology-tag'), (tag) => tag.textContent))
+                .toEqual(technologies);
         });
     });
 });

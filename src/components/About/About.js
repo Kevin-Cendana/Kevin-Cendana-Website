@@ -11,7 +11,7 @@ import './About.css';         // Import CSS for this About component
 import '../../App.css';       // Import general App CSS
 import '../../AppColors.css';
 import '../../normalize.css'; // Import CSS to normalize styles across browsers
-import AboutPortraitWebP from '../../images/about_images/kevin-still.webp';
+import AboutPortraitStill from '../../images/about_images/kevin-lofi-still.png';
 import AboutPortraitVideoWebM from '../../images/about_images/kevin-lofi.webm';
 import AboutPortraitVideoMp4 from '../../images/about_images/kevin-lofi.mp4';
 
@@ -139,7 +139,7 @@ function About() {
                 <div className={aboutLeftClass}>
                     <div className="about__image-container">
                         <img
-                            src={AboutPortraitWebP}
+                            src={AboutPortraitStill}
                             alt=""
                             draggable="false"
                             onLoad={() => setImageLoaded(true)}
@@ -151,7 +151,7 @@ function About() {
                                 className={classNames('about__portrait-video', {
                                     'about__portrait-video--playing': isPortraitVideoPlaying && !portraitVideoFailed
                                 })}
-                                poster={AboutPortraitWebP}
+                                poster={AboutPortraitStill}
                                 muted
                                 playsInline
                                 loop
