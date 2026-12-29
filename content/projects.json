@@ -1,0 +1,224 @@
+[
+  {
+    "backupMedia": "ivory-and-willow.PNG",
+    "mainMedia": "ivory-and-willow.webp",
+    "title": "Ivory & Willow",
+    "subtitle": "Interior Design Website",
+    "githubLink": "",
+    "liveDemoLink": "https://ivoryandwillow.kevinpcendana.com/",
+    "description": "An elegant, responsive interior design website showcasing the studio's aesthetic and services.",
+    "mediaPositionX": "calc(55% + 1.2vw + 36px)",
+    "mediaBackgroundColor": "#F6F5EE",
+    "technologies": [
+      "WordPress",
+      "PHP",
+      "HTML",
+      "CSS",
+      "LocalWP"
+    ]
+  },
+  {
+    "backupMedia": "made-by-mai.PNG",
+    "mainMedia": "made-by-mai.webp",
+    "title": "made by mai",
+    "subtitle": "Handmade Charm Boutique",
+    "githubLink": "",
+    "liveDemoLink": "https://made-by-mai.netlify.app/",
+    "description": "A handcrafted charm boutique with a filterable catalog, playful branding, and an inquiry form.",
+    "mediaPositionX": "calc(50% + 1.2vw + 30px)",
+    "mediaBackgroundColor": "#FFF9F2",
+    "technologies": [
+      "Wix Headless",
+      "Netlify"
+    ]
+  },
+  {
+    "mainMedia": "mesoworks.webp",
+    "title": "Mesoworks",
+    "subtitle": "Crafting Profit Planner",
+    "githubLink": "",
+    "liveDemoLink": "https://mesoworks.netlify.app/",
+    "description": "A MapleStory planner with recipe trees, profit estimates, editable prices, and saved groups. WordPress-ready.",
+    "technologies": [
+      "JavaScript",
+      "PHP",
+      "WordPress",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "mainMedia": "conpass.webp",
+    "title": "ConPass",
+    "subtitle": "Convention Discovery App",
+    "githubLink": "",
+    "liveDemoLink": "https://conpass.netlify.app/",
+    "description": "Find anime conventions with ArtistAlly listings, location filters, maps, a calendar, and a saved passport. WordPress-ready.",
+    "technologies": [
+      "WordPress",
+      "Elementor",
+      "JavaScript",
+      "API Integration"
+    ]
+  },
+  {
+    "backupMedia": "spe.png",
+    "mainMedia": "spe.webp",
+    "title": "Sea Pac Engineering",
+    "subtitle": "Contract Website",
+    "githubLink": "",
+    "liveDemoLink": "https://seapaceng.com/",
+    "description": "A corporate website completed as a contractor, including layout refinements, image optimization, cross-browser testing, and production deployment.",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "backupMedia": "da-am.png",
+    "mainMedia": "da-am.webp",
+    "title": "DreamArcades",
+    "subtitle": "Work Website",
+    "githubLink": "https://github.com/Kevin-Cendana/DreamArcades-Affiliate-Marketing",
+    "liveDemoLink": "https://www.dreamarcades.com/affiliate-marketing.php",
+    "description": "A responsive affiliate marketing page I designed and developed for my web development job at DreamArcades.",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "PHP"
+    ],
+    "mediaPositionX": "30%",
+    "mediaPositionY": "60%"
+  },
+  {
+    "backupMedia": "att_empowher.png",
+    "mainMedia": "att_empowher.webp",
+    "title": "AT&T 5G",
+    "subtitle": "Website",
+    "githubLink": "https://github.com/Kevin-Cendana/Hackathon-ATT-EmpowHer",
+    "liveDemoLink": "https://attempowherhackathon.netlify.app/",
+    "description": "An interactive website showcasing 5G services, featuring a location-based store finder and live news feed.",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Google Maps API",
+      "NewsAPI"
+    ]
+  },
+  {
+    "backupMedia": "sns.png",
+    "mainMedia": "sns.webp",
+    "title": "Saved & Savored",
+    "subtitle": "Restaurant App",
+    "githubLink": "",
+    "liveDemoLink": "https://savednsavored.com",
+    "description": "A restaurant discovery app featuring 5,000+ listings, distance-based filtering, personalized saved lists, and randomized choices.",
+    "technologies": [
+      "React",
+      "Vite",
+      "HTML",
+      "CSS"
+    ],
+    "mediaPositionX": "40%"
+  },
+  {
+    "mainMedia": "lyric_link.mp4",
+    "title": "Lyric Link",
+    "subtitle": "App Demo",
+    "githubLink": "https://github.com/Kevin-Cendana/Hackathon-SacHacks-2023",
+    "liveDemoLink": "",
+    "description": "A full-stack music forum for Billboard's Top 100, where I developed the frontend and integrated it with the backend.",
+    "technologies": [
+      "React",
+      "Django",
+      "Python",
+      "CSS"
+    ]
+  },
+  {
+    "mainMedia": "csus-acm.webp",
+    "title": "Sacramento State ACM",
+    "subtitle": "Student Organization Website",
+    "githubLink": "",
+    "liveDemoLink": "https://csus.acm.org/",
+    "description": "Maintained the ACM chapter site: officer profiles and images, header, and responsive typography and layouts.",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "PHP",
+      "Responsive Design"
+    ]
+  },
+  {
+    "backupMedia": "sgkc.png",
+    "mainMedia": "sgkc.webp",
+    "title": "SGK Church",
+    "subtitle": "Website",
+    "githubLink": "https://github.com/Kevin-Cendana/Sacramento-Glory-Korean-Church-Website",
+    "liveDemoLink": "",
+    "description": "A full-stack church website with bilingual content, sermon recordings, photo galleries, and an authenticated dashboard.",
+    "technologies": [
+      "React",
+      "Java",
+      "Spring Boot",
+      "DynamoDB",
+      "AWS",
+      "Docker"
+    ]
+  },
+  {
+    "mainMedia": "maplestory_app.mp4",
+    "title": "Maplestory",
+    "subtitle": "App Demo",
+    "githubLink": "https://github.com/Kevin-Cendana/Byte-Sized-Projects",
+    "liveDemoLink": "",
+    "description": "A mobile game prototype featuring character movement, sprite animations, enemy behavior, and basic combat mechanics.",
+    "technologies": [
+      "Flutter",
+      "Dart"
+    ]
+  },
+  {
+    "mainMedia": "invaded_space.mp4",
+    "title": "Invaded Space",
+    "subtitle": "Game Jam",
+    "githubLink": "https://github.com/Kevin-Cendana/Byte-Sized-Projects",
+    "liveDemoLink": "",
+    "description": "A tower defense game jam project where I programmed player and enemy units, projectiles, and combat logic.",
+    "technologies": [
+      "Unity",
+      "C#"
+    ]
+  },
+  {
+    "backupMedia": "datafest.png",
+    "mainMedia": "datafest.webp",
+    "title": "DataFest",
+    "subtitle": "Big Data",
+    "githubLink": "https://github.com/Kevin-Cendana/Hackathon-DataFest-2023",
+    "liveDemoLink": "",
+    "description": "An analysis of over 200,000 legal inquiries using demographic data and visualizations to identify patterns in clients' needs.",
+    "technologies": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Jupyter"
+    ]
+  },
+  {
+    "backupMedia": "bullseye.png",
+    "mainMedia": "bullseye.webp",
+    "title": "Bullseye",
+    "subtitle": "Mini Apps",
+    "githubLink": "https://github.com/Kevin-Cendana/Byte-Sized-Projects",
+    "liveDemoLink": "",
+    "description": "Fun sized iOS apps made to learn Swift, featuring a Bullseye game to test your accuracy.",
+    "technologies": [
+      "Swift",
+      "SwiftUI"
+    ]
+  }
+]
