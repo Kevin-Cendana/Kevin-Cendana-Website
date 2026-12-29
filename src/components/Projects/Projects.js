@@ -66,7 +66,7 @@ const project_data = [
         subtitle: "Handmade Charm Boutique",
         githubLink: "",
         liveDemoLink: "https://made-by-mai.netlify.app/",
-        description: "A cute storefront for handcrafted charms featuring a filterable product catalog, playful branding, and a custom product inquiry interface.",
+        description: "A handcrafted charm boutique with a filterable catalog, playful branding, and an inquiry form.",
         mediaPositionX: "calc(50% + 1.2vw + 30px)",
         mediaBackgroundColor: "#FFF9F2",
         technologies: ["Wix Headless", "Netlify"],
@@ -77,7 +77,7 @@ const project_data = [
         subtitle: "Crafting Profit Planner",
         githubLink: "",
         liveDemoLink: "https://mesoworks.netlify.app/",
-        description: "A MapleStory crafting planner featuring recursive recipes, estimated market profits, editable prices, and saved shopping groups. WordPress-compatible, with a standalone Netlify demo.",
+        description: "A MapleStory planner with recipe trees, profit estimates, editable prices, and saved groups. WordPress-ready.",
         technologies: ["JavaScript", "PHP", "WordPress", "HTML", "CSS"],
     },
     {
@@ -86,7 +86,7 @@ const project_data = [
         subtitle: "Convention Discovery App",
         githubLink: "",
         liveDemoLink: "https://conpass.netlify.app/",
-        description: "An anime convention discovery app with ArtistAlly listings, location filters, calendar and map views, and a saved passport. WordPress-compatible, with a standalone demo.",
+        description: "Find anime conventions with ArtistAlly listings, location filters, maps, a calendar, and a saved passport. WordPress-ready.",
         technologies: ["WordPress", "Elementor", "JavaScript", "API Integration"],
     },
     {
@@ -150,7 +150,7 @@ const project_data = [
         subtitle: "Student Organization Website",
         githubLink: "",
         liveDemoLink: "https://csus.acm.org/",
-        description: "Maintained the university ACM chapter website, updating officer information and images, improving the header, and refining responsive layouts and typography.",
+        description: "Maintained the ACM chapter site: officer profiles and images, header, and responsive typography and layouts.",
         technologies: ["HTML", "CSS", "PHP", "Responsive Design"],
     },
     {
