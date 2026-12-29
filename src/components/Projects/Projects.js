@@ -25,6 +25,9 @@ import savedSavoredWebp from '../../images/projects_images/slideshow_images/sns.
 import seaPacWebp from '../../images/projects_images/slideshow_images/spe.webp';
 import ivoryAndWillowWebp from '../../images/projects_images/slideshow_images/ivory-and-willow.webp';
 import madeByMaiWebp from '../../images/projects_images/slideshow_images/made-by-mai.webp';
+import mesoworksWebp from '../../images/projects_images/slideshow_images/mesoworks.webp';
+import conpassWebp from '../../images/projects_images/slideshow_images/conpass.webp';
+import csusAcmWebp from '../../images/projects_images/slideshow_images/csus-acm.webp';
 
 // Slideshow videos in mp4 format - Optimized for faster loading
 import lyriclinkMp4 from '../../images/projects_images/slideshow_images/lyric_link.mp4';
@@ -67,6 +70,24 @@ const project_data = [
         mediaPositionX: "calc(50% + 1.2vw + 30px)",
         mediaBackgroundColor: "#FFF9F2",
         technologies: ["Wix Headless", "Netlify"],
+    },
+    {
+        mainMedia: mesoworksWebp,
+        title: "Mesoworks",
+        subtitle: "Crafting Profit Planner",
+        githubLink: "",
+        liveDemoLink: "https://mesoworks.netlify.app/",
+        description: "A MapleStory crafting planner featuring recursive recipes, estimated market profits, editable prices, and saved shopping groups. WordPress-compatible, with a standalone Netlify demo.",
+        technologies: ["JavaScript", "PHP", "WordPress", "HTML", "CSS"],
+    },
+    {
+        mainMedia: conpassWebp,
+        title: "ConPass",
+        subtitle: "Convention Discovery App",
+        githubLink: "",
+        liveDemoLink: "https://conpass.netlify.app/",
+        description: "An anime convention discovery app with ArtistAlly listings, location filters, calendar and map views, and a saved passport. WordPress-compatible, with a standalone demo.",
+        technologies: ["WordPress", "Elementor", "JavaScript", "API Integration"],
     },
     {
         backupMedia: seaPacPng,
@@ -122,6 +143,15 @@ const project_data = [
         liveDemoLink: "",
         description: "A full-stack music forum for Billboard's Top 100, where I developed the frontend and integrated it with the backend.",
         technologies: ["React", "Django", "Python", "CSS"],
+    },
+    {
+        mainMedia: csusAcmWebp,
+        title: "Sacramento State ACM",
+        subtitle: "Student Organization Website",
+        githubLink: "",
+        liveDemoLink: "https://csus.acm.org/",
+        description: "Maintained the university ACM chapter website, updating officer information and images, improving the header, and refining responsive layouts and typography.",
+        technologies: ["HTML", "CSS", "PHP", "Responsive Design"],
     },
     {
         backupMedia: sgkcPng,

@@ -128,4 +128,32 @@ describe('Projects media loading', () => {
                 .toEqual(technologies);
         });
     });
+    test('adds the three missing projects using banner-free WebP assets and valid demo links without duplicates', () => {
+        renderProjects();
+
+        const projects = [
+            ['Mesoworks', 'https://mesoworks.netlify.app/', 'mesoworks.webp'],
+            ['ConPass', 'https://conpass.netlify.app/', 'conpass.webp'],
+            ['Sacramento State ACM', 'https://csus.acm.org/', 'csus-acm.webp'],
+        ];
+
+        projects.forEach(([title, url, filename]) => {
+            expect(screen.getAllByRole('heading', { name: title })).toHaveLength(1);
+            const card = screen.getByRole('group', { name: `${title} project` });
+            const image = within(card).getByRole('img', { name: title });
+            expect(image.getAttribute('src')).toContain(filename);
+            expect(image.getAttribute('src')).not.toMatch(/\.png$/i);
+            expect(card.querySelector('picture source')).toBeNull();
+            expect(screen.getByRole('button', { name: `Go to ${title}` })).toBeInTheDocument();
+
+            fireEvent.click(within(card).getByRole('button', { name: `Show details for ${title}` }));
+            expect(within(card).getByRole('link', { name: 'Live Demo' })).toHaveAttribute('href', url);
+            expect(within(card).queryByRole('link', { name: 'Source Code' })).not.toBeInTheDocument();
+        });
+
+        expect(screen.getAllByRole('heading', { name: 'Ivory & Willow' })).toHaveLength(1);
+        expect(screen.getAllByRole('heading', { name: 'made by mai' })).toHaveLength(1);
+        expect(screen.getAllByRole('heading', { name: 'AT&T 5G' })).toHaveLength(1);
+    });
+
 });
