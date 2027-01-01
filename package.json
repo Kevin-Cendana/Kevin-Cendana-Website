@@ -39,7 +39,8 @@
     "eject": "react-scripts eject",
     "projects": "node scripts/projects.cjs",
     "projects:test": "node --test scripts/projects.test.cjs",
-    "prebuild": "npm run projects -- check"
+    "prebuild": "npm run projects -- check",
+    "postbuild": "node scripts/case-studies.cjs"
   },
   "eslintConfig": {
     "extends": [

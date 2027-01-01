@@ -16,6 +16,9 @@ import tapAnimationGif from '../../images/projects_images/tap_animation.gif';
 import tapAnimationWebp from '../../images/projects_images/tap_animation.webp';
 
 import project_data from './projectData.generated';
+import caseStudies from './caseStudies.json';
+
+const caseStudyPaths = Object.fromEntries(caseStudies.map(({ project, slug }) => [project, `/projects/${slug}/`]));
 
 function ProjectVideo({ src, isActive }) {
     const videoRef = useRef(null);
@@ -309,6 +312,17 @@ function Projects() {
                                                         <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
                                                     </svg>
                                                 </a>
+                                            )}
+                                            {caseStudyPaths[project.title] && (
+                                                <>
+                                                    <span className="project-link-separator" aria-hidden="true">·</span>
+                                                    <a
+                                                        className="project-case-link"
+                                                        href={caseStudyPaths[project.title]}
+                                                        aria-label={`Read case study for ${project.title}`}
+                                                        tabIndex={flippedProjects[index] ? 0 : -1}
+                                                    >Case Study</a>
+                                                </>
                                             )}
                                         </span>
                                     </div>

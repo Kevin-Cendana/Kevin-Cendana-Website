@@ -1,0 +1,68 @@
+[
+  {
+    "project": "Mesoworks",
+    "slug": "mesoworks",
+    "heading": "Mesoworks: crafting profit planner",
+    "kind": "Independent web application",
+    "description": "A MapleStory Classic crafting calculator with recursive recipe costs, editable market estimates, and reusable recipe groups.",
+    "sections": [
+      [
+        "The problem",
+        "Crafting recipes can require components that have recipes of their own. Comparing the market sale price with the total cost of materials can be tedious, especially when prices change. Mesoworks helps players work through these decisions without calculating every ingredient by hand."
+      ],
+      [
+        "The approach",
+        "A searchable recipe journal pairs with a crafting table that breaks materials into nested ingredients. Players can enter their own prices, compare buying and crafting materials, account for transaction fees, and save recipe groups for later. The responsive interface keeps the selected recipe and its costs together."
+      ],
+      [
+        "What the project demonstrates",
+        "Recursive data modeling, client-side calculations, editable inputs, persistent local state, and responsive interaction design. Market figures are estimates, not guaranteed sale prices. This is a noncommercial fan project, not an official MapleStory product."
+      ]
+    ],
+    "imageAlt": "Mesoworks recipe journal and crafting cost calculator"
+  },
+  {
+    "project": "ConPass",
+    "slug": "conpass",
+    "heading": "ConPass: anime convention discovery",
+    "kind": "Independent web application",
+    "description": "An anime convention discovery app with API-powered event listings, location filters, calendar views, and a personal convention passport.",
+    "sections": [
+      [
+        "The problem",
+        "Finding conventions often means checking separate event websites and lists, then sorting through dates and locations manually. ConPass brings discovery tools together so attendees can explore events that fit their plans."
+      ],
+      [
+        "The approach",
+        "The app uses ArtistAlly event data to combine a searchable list with location filters, a map, and a calendar. A saved passport keeps track of conventions visitors are interested in. Event information links to its source, and unpublished admission prices are treated as unknown."
+      ],
+      [
+        "What the project demonstrates",
+        "API integration, searchable structured data, location-aware interfaces, responsive design, and local state. The application is WordPress-ready and its public web version is hosted on Netlify. It is not a ticketing service, and event details remain subject to organizer updates."
+      ]
+    ],
+    "imageAlt": "ConPass convention discovery website with event cards and filters"
+  },
+  {
+    "project": "SGK Church",
+    "slug": "sacramento-glory-korean-church",
+    "heading": "Sacramento Glory Korean Church website",
+    "kind": "Sacramento State senior capstone · Team client project, 2024",
+    "description": "A team-built bilingual church website with a sermon archive, photo galleries, announcements, and an authenticated content management dashboard.",
+    "sections": [
+      [
+        "The problem",
+        "Sacramento Glory Korean Church needed a website to make information accessible to members and potential visitors. Our team, RunDMC++, built it as part of our Computer Science senior capstone at Sacramento State in 2024."
+      ],
+      [
+        "The approach",
+        "The responsive public site supports bilingual content, sermon recordings, photo albums, announcements, and upcoming events. An authenticated administrative interface lets church administrators manage dynamic content without editing source code. The architecture combines a React frontend, Java Spring Boot backend, and DynamoDB."
+      ],
+      [
+        "What the project demonstrates",
+        "Working with a real client as part of a development team, adapting the design and functionality to feedback, integrating authentication and data storage, and preparing an application for deployment. The team used Docker for a consistent local database environment and JUnit and Mockito for backend testing. The public source repository documents the development timeline."
+      ]
+    ],
+    "imageAlt": "Screenshot of the Sacramento Glory Korean Church website"
+  }
+]

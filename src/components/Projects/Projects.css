@@ -303,6 +303,7 @@
     white-space: nowrap;
 }
 
+.project-case-link,
 .project-source-link,
 .project-live-link {
     display: inline-flex;
@@ -313,6 +314,7 @@
     pointer-events: auto;
 }
 
+.project-case-link,
 .project-live-link {
     color: var(--app-theme-color);
 }
@@ -321,11 +323,13 @@
     gap: 6px;
 }
 
+.project-case-link:hover,
 .project-source-link:hover,
 .project-live-link:hover {
     text-decoration: underline;
 }
 
+.project-case-link:focus-visible,
 .project-source-link:focus-visible,
 .project-live-link:focus-visible {
     outline: 2px solid currentColor;
