@@ -90,3 +90,13 @@ test('loads all text sections when IntersectionObserver is unavailable', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Show details for Mesoworks' }));
   expect(screen.getByRole('link', { name: 'Read case study for Mesoworks' })).toHaveAttribute('tabindex', '0');
  });
+
+ test('provides direct pricing and email contact links without altering the inquiry form', () => {
+  const { container } = render(<App />);
+  expect(screen.getByRole('link', { name: /View services & pricing/ })).toHaveAttribute('href', 'https://services.kevincendana.com/');
+  expect(screen.getByRole('link', { name: 'kevincendana@outlook.com' })).toHaveAttribute('href', 'mailto:kevincendana@outlook.com');
+  const form = container.querySelector('#contact form');
+  expect(form).toHaveAttribute('method', 'POST');
+  expect(form).toHaveAttribute('action', 'https://api.web3forms.com/submit');
+  expect(screen.getByLabelText('Message')).toBeRequired();
+ });

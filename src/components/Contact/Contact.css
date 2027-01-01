@@ -5,7 +5,7 @@
 
 /* Resume Contact Section */
 .contact {
-    height: clamp(530px, 50vw, 590px);
+    min-height: clamp(530px, 50vw, 590px);
     width: 100%;
     padding: 6vw 9vw;
     display: flex;
@@ -36,6 +36,7 @@
     font-family: "Gilroy", sans-serif;
     color: white;
     width: 37%;
+    height: auto;
 }
 
 .contact-left h1 {
@@ -228,13 +229,13 @@ input, textarea{
 @media (max-width: 700px) {
     .contact {
         flex-direction: column;
-        height: 890px;
+        min-height: 890px;
         gap: 0;
     }
 
     .contact-left {
         width: 100%;
-        height: 360px;
+        min-height: 360px;
     }
 
     .contact-info-container h3 {
@@ -253,11 +254,11 @@ input, textarea{
 }
 @media (max-width: 400px) {
     .contact {
-        height: 810px;
+        min-height: 810px;
     }
     .contact-left {
         width: 100%;
-        height: 320px;
+        min-height: 320px;
     }
     .contact-right {
         height: 400px;
@@ -267,4 +268,15 @@ input, textarea{
     .contact-right {
         height: 370px;
     }
+}
+/* Direct contact and pricing links match the existing contact section. */
+.contact-direct-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+.contact-direct-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
 }
