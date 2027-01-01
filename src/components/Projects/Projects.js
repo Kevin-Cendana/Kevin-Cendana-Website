@@ -67,7 +67,7 @@ function Projects() {
     const [activeProjectIndex, setActiveProjectIndex] = useState(0);
     const [areProjectHintsDismissed, setAreProjectHintsDismissed] = useState(false);
     const projectsRef = useRef(null);           // Ref to play animations when Projects section is in view
-    const isProjectsInView = useInView(projectsRef, { threshold:[0.18], sectionName: "projects"});    //
+    const isProjectsInView = useInView(projectsRef, { threshold:[0.18], sectionName: "projects", waitForMedia: false});    //
     const projectsTop = classNames({
         'projects__top': true,
         'section-header': true,
@@ -181,7 +181,7 @@ function Projects() {
                                 <span className="projects-tap-animation" aria-hidden="true">
                                     <picture>
                                         <source srcSet={tapAnimationWebp} type="image/webp" />
-                                        <img src={tapAnimationGif} alt="" />
+                                        <img src={tapAnimationGif} alt="" loading="lazy" decoding="async" />
                                     </picture>
                                 </span>
                                 <span>tap for details</span>
@@ -190,7 +190,7 @@ function Projects() {
                                 <span className="projects-swipe-animation" aria-hidden="true">
                                     <picture>
                                         <source srcSet={swipeAnimationWebp} type="image/webp" />
-                                        <img src={swipeAnimationGif} alt="" />
+                                        <img src={swipeAnimationGif} alt="" loading="lazy" decoding="async" />
                                     </picture>
                                 </span>
                                 <span>swipe to explore</span>

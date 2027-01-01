@@ -55,32 +55,53 @@ function Skills() {
         'dark-mode': isDarkMode 
     });
 
-    // On mount, check if browser has WebP support
+    // Only prefetch the animated icons when the skills section approaches
+    // the viewport; the actual headings and copy do not depend on it.
     useEffect(() => {
-        const testWebP = new Image();
-        testWebP.onload = testWebP.onerror = () => {
-            setSupportsWebP(testWebP.height === 2);
-            prepareImages(testWebP.height === 2); // Call prepareImages here with the result of WebP support check
+        const section = skillsRef.current;
+        if (!section) return undefined;
+
+        let disposed = false;
+        let started = false;
+        const prepareImages = (webPSupported) => {
+            if (disposed) return;
+            setSupportsWebP(webPSupported);
+            const sources = webPSupported
+                ? [codingIconWebP, competingIconWebP, caringIconWebP, creatingIconWebP]
+                : [codingIconGif, competingIconGif, caringIconGif, creatingIconGif];
+            let loaded = 0;
+            sources.forEach((src) => {
+                const img = new Image();
+                img.onload = img.onerror = () => {
+                    if (++loaded === sources.length && !disposed) setAllImagesLoaded(true);
+                };
+                img.src = src;
+            });
         };
-        testWebP.src = 'data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACyAgCdASoCAAIALmk0mk0iIiIiIgBoSygABc6WWgAA/veff/0PP8bA//LwYAAA';
+        const startPrefetch = () => {
+            if (started) return;
+            started = true;
+            const test = new Image();
+            test.onload = test.onerror = () => prepareImages(test.height === 2);
+            test.src = 'data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACyAgCdASoCAAIALmk0mk0iIiIiIgBoSygABc6WWgAA/veff/0PP8bA//LwYAAA';
+        };
+
+        if (typeof IntersectionObserver === 'undefined') {
+            startPrefetch();
+            return () => { disposed = true; };
+        }
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                startPrefetch();
+                observer.disconnect();
+            }
+        }, { rootMargin: '500px 0px' });
+        observer.observe(section);
+        return () => {
+            disposed = true;
+            observer.disconnect();
+        };
     }, []);
-
-    // Function to premptively load images and check if they are loaded
-    const prepareImages = (supportsWebP) => {
-        const imagesToLoad = supportsWebP ? [codingIconWebP, competingIconWebP, caringIconWebP, creatingIconWebP] : [codingIconGif, competingIconGif, caringIconGif, creatingIconGif];
-        let loadedImagesCount = 0;
-
-        imagesToLoad.forEach(src => {
-            const img = new Image();
-            img.onload = img.onerror = () => {
-                loadedImagesCount++;
-                if (loadedImagesCount === imagesToLoad.length) {
-                    setAllImagesLoaded(true); // Set allImagesLoaded to true once all images are loaded
-                }
-            };
-            img.src = src;
-        });
-    };
 
     // Choose the right image format based on WebP support
     const getImageSource = (webP, gif) => supportsWebP ? webP : gif;
@@ -119,7 +140,7 @@ function Skills() {
                 </div>        
                 <div className="skill-row-2">
                     {/* Category - Competing */}
-                    <div className={skillsCategoryClassLeft} ref={skillsRef}>
+                    <div className={skillsCategoryClassLeft}>
                         <HoverImage defaultImage={competingIcon} hoverImage={getImageSource(competingIconWebP, competingIconGif)} key={isSkillsInView} />
                         <div className = "skills-icon-header-wrapper">
                             <h2>Competing</h2>
@@ -130,7 +151,7 @@ function Skills() {
                         </div>
                     </div>
                     {/* Category - Caring */}
-                    <div className={skillsCategoryClassLeft} ref={skillsRef}>
+                    <div className={skillsCategoryClassLeft}>
                         <HoverImage defaultImage={caringIcon} hoverImage={getImageSource(caringIconWebP, caringIconGif)} key={isSkillsInView} />
                         <div className = "skills-icon-header-wrapper">
                             <h2>Caring</h2>

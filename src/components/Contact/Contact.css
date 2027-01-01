@@ -17,8 +17,8 @@
 }
 
 /* Contact Header - Title for the Contact section*/
-.contact-header {
-    opacity: 0;
+.contact-header, .contact .contact-subheader {
+    opacity: 1;
 }
     /* Animation plays when Contact is in view, slides and fades into view*/
     .animate-contact-header {
@@ -93,7 +93,7 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
-    opacity: 0;
+    opacity: 1;
     height: 425px;
     width: 50%;
     background-color: white;

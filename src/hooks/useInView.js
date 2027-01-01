@@ -16,6 +16,7 @@ const useInView = (
     { 
         threshold = [0.1], // Set default threshold
         delay = 0, // Set default delay
+        waitForMedia = true, // Text-first sections can animate independently of lazy media
         isDarkMode, // Dark mode state
         sectionName, // Name of the section for potential future use
     } = {}
@@ -80,6 +81,10 @@ const useInView = (
 
     // useEffect hook to observe the element and start animation
     useEffect(() => {
+        if (typeof IntersectionObserver === 'undefined') {
+            allowAnimation(true);
+            return undefined;
+        }
         const refsArray = Array.isArray(refs) ? refs : [refs];
         const observer = new IntersectionObserver(
             (entries) => {
@@ -90,7 +95,7 @@ const useInView = (
                         entry.target.classList.add('dark-mode');
                     }
 
-                    if (isInView && allMediaLoaded) {
+                    if (isInView && (!waitForMedia || allMediaLoaded)) {
                         setTimeout(() => allowAnimation(true), delay);
                     } else {
                         allowAnimation(false);
@@ -111,7 +116,7 @@ const useInView = (
         refsArray.forEach(ref => {
             if (ref.current) {
                 observer.observe(ref.current);
-                const cleanupEventListener = checkMediaLoaded(ref);
+                const cleanupEventListener = waitForMedia ? checkMediaLoaded(ref) : undefined;
                 if (cleanupEventListener) {
                     cleanupFunctions.push(cleanupEventListener);
                 }
@@ -126,7 +131,7 @@ const useInView = (
             });
             cleanupFunctions.forEach(cleanup => cleanup());
         };
-    }, [refs, hasBeenInView, threshold, delay, isDarkMode, sectionName, startAnimation, allMediaLoaded]);
+    }, [refs, hasBeenInView, threshold, delay, isDarkMode, sectionName, startAnimation, allMediaLoaded, waitForMedia]);
 
     return startAnimation; // Return the animation state
 };

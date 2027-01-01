@@ -52,6 +52,8 @@ function HoverImage(props) {
         onMouseEnter={handleMouseEnter} 
         onMouseLeave={handleMouseLeave}
         src={currentImage} 
+        loading="lazy"
+        decoding="async"
         alt="hoverable" 
       />
     );

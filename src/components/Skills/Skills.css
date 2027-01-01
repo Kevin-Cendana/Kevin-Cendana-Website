@@ -12,10 +12,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0; /* Start off invisible before animation */
+    opacity: 1; /* Keep content readable even before an entrance animation. */
 }
 
-.skills-subheader {
+.skills .skills-subheader {
+    opacity: 1;
     font-family: 'Gilroy', sans-serif;
     font-weight: 500;
     letter-spacing: -0.5px;
@@ -43,7 +44,7 @@
     align-items: center;;
     height: 100%;
     width: 50%;
-    opacity: 0;
+    opacity: 1;
     background-color: white;
     border-radius: 1rem;
 }

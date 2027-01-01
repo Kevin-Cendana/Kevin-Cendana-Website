@@ -1,5 +1,6 @@
-import { act, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
+import projects from './components/Projects/projectData.generated';
 
 jest.mock('./hooks/useInView', () => () => false);
 
@@ -24,54 +25,58 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-async function loadDeferredSection(sectionId) {
-  const section = document.querySelector(`[data-deferred-section="${sectionId}"]`);
-  const observer = sectionObservers.find((candidate) => candidate.target === section);
-
-  await act(async () => {
-    observer.callback([{ target: section, isIntersecting: true }]);
-  });
-}
-
-test('defers below-the-fold sections until they approach the viewport', async () => {
+test('mounts substantive sections and links without any viewport or scroll event', () => {
   jest.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:image/webp');
-
-  render(<App />);
+  const { container } = render(<App />);
 
   expect(screen.getByRole('navigation')).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Kevin Cendana.' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'ABOUT ME' })).toBeInTheDocument();
-  expect(screen.queryByRole('heading', { name: 'What I do' })).not.toBeInTheDocument();
-  expect(screen.queryByRole('heading', { name: 'MY PORTFOLIO' })).not.toBeInTheDocument();
-  expect(screen.queryByRole('heading', { name: 'Get In Touch' })).not.toBeInTheDocument();
-  expect(document.getElementById('skills')).toBeInTheDocument();
-  expect(document.getElementById('projects')).toBeInTheDocument();
-  expect(document.getElementById('contact')).toBeInTheDocument();
-
-  const deferredSectionObservers = sectionObservers.filter((observer) => (
-    observer.target.classList.contains('deferred-section')
-  ));
-  expect(deferredSectionObservers).toHaveLength(4);
-  expect(deferredSectionObservers.every((observer) => observer.options.rootMargin === '500px 0px')).toBe(true);
-
-  await loadDeferredSection('skills');
-  expect(await screen.findByRole('heading', { name: 'What I do' })).toBeInTheDocument();
-
-  await loadDeferredSection('projects');
-  expect(await screen.findByRole('heading', { name: 'MY PORTFOLIO' })).toBeInTheDocument();
-
-  await loadDeferredSection('contact');
-  expect(await screen.findByRole('heading', { name: 'Get In Touch' })).toBeInTheDocument();
-
-  await loadDeferredSection('footer');
-  expect(await screen.findByText(/Copyright 2027 All Rights Reserved/)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'What I do' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'MY PORTFOLIO' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Get In Touch' })).toBeInTheDocument();
+  expect(screen.getByText(/Copyright 2027 All Rights Reserved/)).toBeInTheDocument();
+  expect(container.querySelectorAll('.project-item')).toHaveLength(15);
+  for (const project of projects) {
+    expect(screen.getAllByRole('heading', { name: project.title })).toHaveLength(1);
+    expect(screen.getByText(project.description)).toBeInTheDocument();
+    if (project.liveDemoLink) {
+      expect(container.querySelector('a[href="' + project.liveDemoLink + '"]')).toBeInTheDocument();
+    }
+  }
+  for (const id of ['skills', 'projects', 'contact']) {
+    expect(container.querySelectorAll('#' + id)).toHaveLength(1);
+  }
+  expect(screen.getByRole('link', { name: /CONTACT ME/i })).toHaveAttribute('href', '#contact');
+  expect(screen.getByRole('link', { name: 'VIEW PROJECTS' })).toHaveAttribute('href', '#projects');
+  expect(screen.getByLabelText('Name')).toBeInTheDocument();
+  expect(screen.getByLabelText('Email')).toBeInTheDocument();
+  expect(screen.getByLabelText('Message')).toBeInTheDocument();
 });
 
-test('loads all sections when IntersectionObserver is unavailable', async () => {
+test('keeps off-screen project video sources unloaded and the skill prefetch separate', () => {
+  const { container } = render(<App />);
+
+  const videos = container.querySelectorAll('.project-media-flipper video');
+  expect(videos).toHaveLength(3);
+  videos.forEach(video => expect(video).not.toHaveAttribute('src'));
+  container.querySelectorAll('.project-media-picture img').forEach(image => {
+    expect(image).toHaveAttribute('loading', 'lazy');
+  });
+  const skills = container.querySelector('#skills');
+  const prefetch = sectionObservers.find(observer => observer.target === skills && observer.options.rootMargin === '500px 0px');
+  expect(prefetch).toBeDefined();
+  expect(skills.querySelectorAll('img[loading=lazy]')).toHaveLength(4);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Show details for Mesoworks' }));
+  const mesoworks = screen.getByRole('group', { name: 'Mesoworks project' });
+  expect(mesoworks.querySelector('a[href="https://mesoworks.netlify.app/"]')).toBeInTheDocument();
+  expect(mesoworks.querySelector('.project-media-back')).toHaveAttribute('aria-hidden', 'false');
+});
+
+test('loads all text sections when IntersectionObserver is unavailable', () => {
   global.IntersectionObserver = undefined;
-
   render(<App />);
-
-  expect(await screen.findByRole('heading', { name: 'Get In Touch' })).toBeInTheDocument();
-  expect(await screen.findByText(/Copyright 2027 All Rights Reserved/)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Get In Touch' })).toBeInTheDocument();
+  expect(screen.getByText(/Copyright 2027 All Rights Reserved/)).toBeInTheDocument();
 });

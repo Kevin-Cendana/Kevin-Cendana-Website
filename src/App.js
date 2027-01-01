@@ -3,69 +3,22 @@
 //--------------------------------------------------------------------------------------//
 
 // Libraries & Files
-import React, { Suspense, useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { DarkModeProvider } from './shared/DarkModeToggle/DarkModeContext.js';
 import './App.css';
 import './AppColors.css';
 import './normalize.css';
 
-// Sections of the website that are visible on the first load
+// Mount each text section immediately, so its content and anchors are
+// available without scrolling. Each component defers its own heavy media.
 import NavigationBar from './components/NavigationBar/NavigationBar';
 import Home from './components/Home/Home';
 import About from './components/About/About';
-
-// Lazy load sections that aren't seen first to improve initial load time
-const Skills = React.lazy(() => import('./components/Skills/Skills'));
-const Projects = React.lazy(() => import('./components/Projects/Projects'));
-const Contact = React.lazy(() => import('./components/Contact/Contact'));
-const Footer = React.lazy(() => import('./components/Footer/Footer'));
-
-function DeferredSection({ Section, sectionId, placeholderClassName }) {
-  const sectionRef = useRef(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const placeholder = (
-    <div
-      id={sectionId}
-      className={`deferred-section-placeholder ${placeholderClassName}`}
-      aria-hidden="true"
-    />
-  );
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return undefined;
-
-    if (typeof IntersectionObserver === 'undefined') {
-      setShouldLoad(true);
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setShouldLoad(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: '500px 0px' });
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={sectionRef}
-      className="deferred-section"
-      data-deferred-section={sectionId || 'footer'}
-    >
-      {shouldLoad ? (
-        <Suspense fallback={placeholder}>
-          <Section />
-        </Suspense>
-      ) : placeholder}
-    </div>
-  );
-}
+import Skills from './components/Skills/Skills';
+import Projects from './components/Projects/Projects';
+import Contact from './components/Contact/Contact';
+import Footer from './components/Footer/Footer';
 
 function App() {
   // Render the website
@@ -75,29 +28,13 @@ function App() {
         <div className="app">
           <NavigationBar />
           <main className="app-main-content">
-            {/* Load Home and About first since they're the first components seen. */}
             <Home />
             <About />
-            <DeferredSection
-              Section={Skills}
-              sectionId="skills"
-              placeholderClassName="deferred-section-placeholder--skills"
-            />
-            <DeferredSection
-              Section={Projects}
-              sectionId="projects"
-              placeholderClassName="deferred-section-placeholder--projects"
-            />
-            <DeferredSection
-              Section={Contact}
-              sectionId="contact"
-              placeholderClassName="deferred-section-placeholder--contact"
-            />
+            <div className="deferred-section"><Skills /></div>
+            <div className="deferred-section"><Projects /></div>
+            <div className="deferred-section"><Contact /></div>
           </main>
-          <DeferredSection
-            Section={Footer}
-            placeholderClassName="deferred-section-placeholder--footer"
-          />
+          <div className="deferred-section"><Footer /></div>
         </div>
     </DarkModeProvider>
     </Router>
