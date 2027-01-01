@@ -64,5 +64,49 @@
       ]
     ],
     "imageAlt": "Screenshot of the Sacramento Glory Korean Church website"
+  },
+  {
+    "project": "Ivory & Willow",
+    "slug": "ivory-and-willow",
+    "heading": "Ivory & Willow: interior design website",
+    "kind": "Self-directed design concept",
+    "description": "A luxury interior design website concept with an editorial portfolio, service descriptions, and a project inquiry flow.",
+    "sections": [
+      [
+        "The design brief",
+        "This self-directed concept explores how an interior design studio can convey its visual taste online while helping visitors understand its services. The design pairs warm, neutral colors and large interior photographs with restrained typography and generous spacing."
+      ],
+      [
+        "The approach",
+        "The responsive landing page guides visitors from the opening imagery to three detailed design studies, a service overview, the studio approach, and a project inquiry. Expandable project details keep the gallery easy to browse, while the inquiry form offers a clear next step without distracting from the portfolio."
+      ],
+      [
+        "What the project demonstrates",
+        "Brand-driven website design, visual hierarchy, responsive layouts, accessible navigation, and an inquiry-focused user journey. The portfolio documents WordPress and LocalWP as part of the project workflow; the linked public demo showcases the front-end experience. This is an independent concept, not a commissioned client project."
+      ]
+    ],
+    "imageAlt": "Ivory and Willow interior design website with warm neutral colors and an editorial layout"
+  },
+  {
+    "project": "made by mai",
+    "slug": "made-by-mai",
+    "heading": "made by mai: handmade boutique website",
+    "kind": "Self-directed retail website concept",
+    "description": "A playful handmade boutique website concept with a filterable product catalog, product pricing, and an inquiry-focused customer journey.",
+    "sections": [
+      [
+        "The design brief",
+        "Small creative sellers need a place to show their work and help buyers discover products without overwhelming a personal brand. This self-directed boutique concept explores a playful pastel visual identity for charms, accessories, and stationery."
+      ],
+      [
+        "The approach",
+        "The storefront uses a category-filtered catalog with product imagery, names, descriptions, and reference pricing. The design combines bright product cards with clear collection navigation and a dedicated shop status and inquiry area. Visitors can browse charms, straps, or stationery without leaving the collection."
+      ],
+      [
+        "What the project demonstrates",
+        "A responsive retail catalog, filtering, visual merchandising, and status-aware inquiry design using a Wix Headless implementation hosted on Netlify. The demo is currently inactive, inquiries are paused, and no payment or checkout is collected. It is a self-directed concept, not a commissioned storefront or live sales business."
+      ]
+    ],
+    "imageAlt": "made by mai pastel handmade boutique site with a charm and stationery product catalog"
   }
 ]

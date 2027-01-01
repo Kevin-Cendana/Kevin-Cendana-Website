@@ -81,11 +81,11 @@ test('loads all text sections when IntersectionObserver is unavailable', () => {
   expect(screen.getByText(/Copyright 2027 All Rights Reserved/)).toBeInTheDocument();
 });
 
- test('adds exactly three case study links without altering project card interactions', () => {
+ test('adds exactly five case study links without altering project card interactions', () => {
   const { container } = render(<App />);
   const links = container.querySelectorAll('.project-case-link');
-  expect(links).toHaveLength(3);
-  expect(links[0]).toHaveAttribute('href', '/projects/mesoworks/');
+  expect(links).toHaveLength(5);
+  expect(Array.from(links, link => link.getAttribute('href'))).toEqual(['/projects/ivory-and-willow/', '/projects/made-by-mai/', '/projects/mesoworks/', '/projects/conpass/', '/projects/sacramento-glory-korean-church/']);
   expect(links[0]).toHaveAttribute('tabindex', '-1');
   fireEvent.click(screen.getByRole('button', { name: 'Show details for Mesoworks' }));
   expect(screen.getByRole('link', { name: 'Read case study for Mesoworks' })).toHaveAttribute('tabindex', '0');
