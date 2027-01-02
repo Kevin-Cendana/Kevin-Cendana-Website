@@ -12,6 +12,7 @@ import '../../App.css';       // Import general App CSS
 import '../../AppColors.css';
 import '../../normalize.css'; // Import CSS to normalize styles across browsers
 import AboutPortraitStill from '../../images/about_images/kevin-lofi-still.png';
+import AboutPortraitStillWebp from '../../images/about_images/kevin-lofi-still.webp';
 import AboutPortraitVideoWebM from '../../images/about_images/kevin-lofi.webm';
 import AboutPortraitVideoMp4 from '../../images/about_images/kevin-lofi.mp4';
 
@@ -21,7 +22,9 @@ function About() {
     const aboutRef = useRef(null);              // Reference for the about section
     const portraitVideoRef = useRef(null);
     const playbackAttemptedRef = useRef(false);
-    const [imageLoaded, setImageLoaded] = useState(false);   // Check if image is loaded
+    const [imageLoaded, setImageLoaded] = useState(false);
+    const [portraitPoster, setPortraitPoster] = useState(AboutPortraitStillWebp);
+    const [useWebpStill, setUseWebpStill] = useState(true);   // Check if image is loaded
     const [shouldLoadPortraitVideo, setShouldLoadPortraitVideo] = useState(false);
     const [shouldPlayPortraitVideo, setShouldPlayPortraitVideo] = useState(false);
     const [isPortraitVideoPlaying, setIsPortraitVideoPlaying] = useState(false);
@@ -33,7 +36,7 @@ function About() {
     ));
 
     // Check if different parts of the about section are in view
-    const startAnimationAbout = useInView(aboutRef, {threshold: [0.25], sectionName: 'about'}) && imageLoaded;
+    const startAnimationAbout = useInView(aboutRef, {threshold: [0.25], sectionName: 'about', waitForMedia: false});
 
     // CSS Class Names for the About section
     const headerClass = classNames({
@@ -49,7 +52,7 @@ function About() {
     });
     const aboutLeftClass = classNames({
         'about__left': true,               // Base class for the polaroid wrapper
-        'animate-about__left': startAnimationAbout,  // Add animation if polaroid is in view
+        'animate-about__left': startAnimationAbout && imageLoaded,  // Add animation if polaroid is in view
         'dark-mode': isDarkMode                        // Apply dark mode styling if enabled
     });
     const aboutRightClass = classNames({
@@ -130,6 +133,10 @@ function About() {
         }
     }, [prefersReducedMotion, shouldLoadPortraitVideo, shouldPlayPortraitVideo]);
 
+    // Preload only once About is near the viewport. Respect data-saving preferences.
+    const connection = typeof navigator !== 'undefined' ? navigator.connection : undefined;
+    const portraitPreload = connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || '') ? 'none' : 'auto';
+
     // Render the About section
     return (
         <section className="about" id = "about" ref={aboutRef}>
@@ -138,12 +145,26 @@ function About() {
                 {/* Left Side with polaroid image */}
                 <div className={aboutLeftClass}>
                     <div className="about__image-container">
-                        <img
-                            src={AboutPortraitStill}
-                            alt=""
-                            draggable="false"
-                            onLoad={() => setImageLoaded(true)}
-                        />
+                        <picture>
+                            {useWebpStill && <source srcSet={AboutPortraitStillWebp} type="image/webp" />}
+                            <img
+                                src={AboutPortraitStill}
+                                alt=""
+                                draggable="false"
+                                loading="lazy"
+                                decoding="async"
+                                onLoad={(event) => {
+                                    setPortraitPoster(event.currentTarget.currentSrc || event.currentTarget.src);
+                                    setImageLoaded(true);
+                                }}
+                                onError={() => {
+                                    if (useWebpStill) {
+                                        setUseWebpStill(false);
+                                        setPortraitPoster(AboutPortraitStill);
+                                    }
+                                }}
+                            />
+                        </picture>
                         {!prefersReducedMotion && shouldLoadPortraitVideo && (
                             <video
                                 ref={portraitVideoRef}
@@ -151,13 +172,13 @@ function About() {
                                 className={classNames('about__portrait-video', {
                                     'about__portrait-video--playing': isPortraitVideoPlaying && !portraitVideoFailed
                                 })}
-                                poster={AboutPortraitStill}
+                                poster={portraitPoster}
                                 muted
                                 playsInline
                                 loop
                                 disablePictureInPicture
                                 disableRemotePlayback
-                                preload="none"
+                                preload={portraitPreload}
                                 aria-hidden="true"
                                 onPlaying={() => setIsPortraitVideoPlaying(true)}
                                 onError={() => setPortraitVideoFailed(true)}

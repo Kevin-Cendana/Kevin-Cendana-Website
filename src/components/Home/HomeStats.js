@@ -8,8 +8,18 @@ const stats = [
 
 const format = new Intl.NumberFormat('en-US');
 // Reach 90% in roughly 830 ms, then spend more than a second on the final 10%.
-const durationMs = 1900;
+const rampDurationMs = 1900;
+const finalTickMs = 320;
+const finalTicks = 5;
+const durationMs = rampDurationMs + finalTicks * finalTickMs;
 const easing = fraction => 1 - Math.pow(1 - fraction, 4);
+export function counterValueAtTime(value, elapsed, slowFinish = false) {
+    const fraction = Math.max(0, Math.min(elapsed / rampDurationMs, 1));
+    if (!slowFinish) return Math.floor(value * easing(fraction));
+    if (elapsed < rampDurationMs) return Math.floor((value - finalTicks) * easing(fraction));
+    return value - finalTicks + Math.min(finalTicks, Math.floor((elapsed - rampDurationMs) / finalTickMs));
+}
+
 const canAnimate = () => (
     typeof window !== 'undefined' &&
     typeof window.IntersectionObserver === 'function' &&
@@ -19,12 +29,12 @@ const canAnimate = () => (
 
 export default function HomeStats() {
     const strip = useRef(null);
-    const [progress, setProgress] = useState(() => canAnimate() ? 0 : 1);
+    const [displayTime, setDisplayTime] = useState(() => canAnimate() ? 0 : durationMs);
 
     useEffect(() => {
         const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
         if (!canAnimate() || !strip.current) {
-            setProgress(1);
+            setDisplayTime(durationMs);
             return;
         }
 
@@ -34,7 +44,7 @@ export default function HomeStats() {
         const finish = () => {
             if (frame !== undefined) window.cancelAnimationFrame(frame);
             observer?.disconnect();
-            setProgress(1);
+            setDisplayTime(durationMs);
         };
         observer = new window.IntersectionObserver(entries => {
             if (started || !entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.5)) return;
@@ -50,11 +60,10 @@ export default function HomeStats() {
                     elapsed += Math.min(50, Math.max(0, now - previousFrame));
                 }
                 previousFrame = now;
-                const fraction = Math.min(elapsed / durationMs, 1);
-                setProgress(easing(fraction));
-                if (fraction < 1) frame = window.requestAnimationFrame(tick);
+                setDisplayTime(Math.min(elapsed, durationMs));
+                if (elapsed < durationMs) frame = window.requestAnimationFrame(tick);
             };
-            setProgress(0);
+            setDisplayTime(0);
             frame = window.requestAnimationFrame(tick);
         }, { threshold: 0.5 });
         observer.observe(strip.current);
@@ -78,7 +87,7 @@ export default function HomeStats() {
                             {format.format(stat.value)}{stat.suffix} {stat.accessible || stat.label}
                         </span>
                         <span className="home__stat-value" aria-hidden="true">
-                            {format.format(Math.floor(stat.value * progress))}{stat.suffix}
+                            {format.format(counterValueAtTime(stat.value, displayTime, stat.label === 'Lines of code'))}{stat.suffix}
                         </span>
                         <span className="home__stat-label" aria-hidden="true">{stat.label}</span>
                     </li>

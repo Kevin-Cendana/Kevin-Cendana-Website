@@ -10,12 +10,14 @@
   src: url('fonts/Gilroy-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: "Gilroy";
   src: url('fonts/Gilroy-Bold.ttf') format('truetype');
   font-weight: bold;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: "Gilroy";
@@ -28,22 +30,18 @@
   src: url('fonts/Gilroy-Light.ttf') format('truetype');
   font-weight: 300;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: "Gilroy";
   src: url('fonts/Gilroy-Medium.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
+  font-display: swap;
 }
 @font-face { /* Thasadith: For Skills <p> */
   font-family: "Thasadith";
   src: url('fonts/Thasadith.ttf') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face { /* SF Pro Text Light: For all <p> */
-  font-family: "SF Pro Text Light";
-  src: url('fonts/SF-Pro-Text-Light.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
 }
@@ -53,12 +51,14 @@
   src: url('fonts/SF-Pro-Display.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 @font-face { /* SF Pro Display - Bold: For Home Header */
   font-family: "SF Pro Display";
   src: url('fonts/SF-Pro-Display-Bold.woff2') format('woff2');
   font-weight: bold;
   font-style: normal;
+  font-display: swap;
 }
 @font-face { /* SF Pro Display - Italic (Regular): Currently unused, but italics version of most common font */
   font-family: "SF Pro Display";
@@ -283,7 +283,7 @@ h1,h2 {
 
 /* Paragraphs for all sections */
 p {
-  font-family: "SF Pro Text Light";
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-weight: normal;
 }
 
@@ -371,4 +371,10 @@ p {
   .quote-author {
       display: none;
   }
+}
+/* Lightweight body type, matching the approved Gilroy Light preview. */
+.home__text-alias p,
+.project-subtitle {
+  font-family: "Gilroy", sans-serif;
+  font-weight: 300;
 }

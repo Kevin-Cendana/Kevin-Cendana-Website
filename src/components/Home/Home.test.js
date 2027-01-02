@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import Home from './Home';
+import { counterValueAtTime } from './HomeStats';
 import { DarkModeContext } from '../../shared/DarkModeToggle/DarkModeContext';
 
 jest.mock('../../hooks/useInView', () => () => false);
@@ -49,4 +50,15 @@ test('renders the final accessible coding statistics without an animation API', 
     expect(screen.getByText('106,203 Estimated lifetime lines of code across projects')).toBeInTheDocument();
     expect(screen.getByText('500+ GitHub contributions')).toBeInTheDocument();
     expect(screen.getByText('7 Years coding')).toBeInTheDocument();
+});
+
+
+test('the final five code counts advance individually over 1.6 seconds', () => {
+    expect(counterValueAtTime(106203, 1900, true)).toBe(106198);
+    for (let i = 1; i <= 5; i += 1) {
+        expect(counterValueAtTime(106203, 1900 + i * 320 - 1, true)).toBe(106197 + i);
+        expect(counterValueAtTime(106203, 1900 + i * 320, true)).toBe(106198 + i);
+    }
+    expect(counterValueAtTime(500, 1900)).toBe(500);
+    expect(counterValueAtTime(7, 1900)).toBe(7);
 });

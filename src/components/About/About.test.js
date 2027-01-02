@@ -51,6 +51,8 @@ test('loads and plays the portrait inline when About enters view', async () => {
     renderAbout();
 
     expect(screen.getByAltText('')).toBeInTheDocument();
+    expect(screen.getByAltText('').closest('picture').querySelector('source')).toHaveAttribute('type', 'image/webp');
+    expect(screen.getByAltText('')).toHaveAttribute('loading', 'lazy');
     expect(screen.queryByTestId('about-portrait-video')).toBeNull();
 
     intersect(observers[0]);
@@ -64,6 +66,7 @@ test('loads and plays the portrait inline when About enters view', async () => {
     expect(video.hasAttribute('disablepictureinpicture')).toBe(true);
     expect(video.hasAttribute('disableremoteplayback')).toBe(true);
     expect(video.poster).toBeTruthy();
+    expect(video).toHaveAttribute('preload', 'auto');
     expect(Array.from(video.querySelectorAll('source')).map((source) => ({
         type: source.type,
         src: source.getAttribute('src')
@@ -79,7 +82,7 @@ test('loads and plays the portrait inline when About enters view', async () => {
     expect(video).toHaveClass('about__portrait-video--playing');
 });
 
-test('keeps the PNG visible when the video fails', async () => {
+test('keeps the still visible when the video fails', async () => {
     renderAbout();
     intersect(observers[0]);
     await screen.findByTestId('about-portrait-video');
@@ -91,7 +94,7 @@ test('keeps the PNG visible when the video fails', async () => {
     expect(video).not.toHaveClass('about__portrait-video--playing');
 });
 
-test('keeps the PNG visible when playback is rejected', async () => {
+test('keeps the still visible when playback is rejected', async () => {
     HTMLMediaElement.prototype.play.mockRejectedValue(new Error('Playback blocked'));
     renderAbout();
     intersect(observers[0]);
@@ -113,6 +116,17 @@ test('does not request the video when reduced motion is preferred', () => {
     renderAbout();
 
     expect(screen.getByAltText('')).toBeInTheDocument();
+    expect(screen.getByAltText('').closest('picture').querySelector('source')).toHaveAttribute('type', 'image/webp');
+    expect(screen.getByAltText('')).toHaveAttribute('loading', 'lazy');
     expect(screen.queryByTestId('about-portrait-video')).toBeNull();
     expect(observers).toHaveLength(0);
+});
+
+
+test('falls back to PNG if the WebP still fails', () => {
+    renderAbout();
+    const still = screen.getByAltText('');
+    expect(still.closest('picture').querySelector('source')).not.toBeNull();
+    fireEvent.error(still);
+    expect(still.closest('picture').querySelector('source')).toBeNull();
 });
