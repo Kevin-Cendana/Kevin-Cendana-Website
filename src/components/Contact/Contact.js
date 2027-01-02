@@ -50,7 +50,7 @@ return (
             {/* Contact Left Side - Contact Info */}
             <div className={contactLeftClass}> 
                 <h1 className = {contactHeaderClass}>Get In Touch</h1>
-                <h2 className = {contactSubHeaderClass}>Feel free to say hello! I'll get back to you as soon as possible.<br /><a className="contact-direct-link" href="https://services.kevincendana.com/">View services &amp; pricing <span aria-hidden="true">↗</span></a></h2>
+                <h2 className = {contactSubHeaderClass}>Feel free to say hello! I'll get back to you as soon as possible.</h2>
                 <div className = "contact-info-container">
                     <img src={phoneIcon} loading="lazy" alt="phone icon" className="contact-icon"/>
                     <div className="contact-info-text">

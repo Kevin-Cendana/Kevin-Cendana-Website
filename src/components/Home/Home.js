@@ -8,6 +8,7 @@ import useInView from '../../hooks/useInView';      // Import custom hook to che
 import React, { useRef, useState, useEffect } from 'react';    // Import React features
 import classNames from 'classnames';                // Import classnames for dynamic className assignment
 import { useDarkMode } from '../../shared/DarkModeToggle/DarkModeContext'; // Import custom hook for dark mode state
+import HomeStats from './HomeStats';
 import './Home.css';                                // Import CSS for Home component
 import '../NavigationBar/NavigationBar.css';        // Import CSS for NavigationBar component
 import '../../normalize.css';                       // Import normalize.css for CSS resets
@@ -92,8 +93,7 @@ function Home() {
                     draggable="false">
                 </img>
             </div>
-            <div className="home__bottom">
-            </div>
+            <HomeStats />
         </section>
     );
 }

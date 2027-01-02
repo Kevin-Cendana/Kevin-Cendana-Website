@@ -42,3 +42,11 @@ test('falls back to the PNG hero background if WebP fails', () => {
 
     expect(heroBackground).toHaveAttribute('src', 'hero-background.png');
 });
+
+test('renders the final accessible coding statistics without an animation API', () => {
+    renderHome();
+    expect(screen.getByRole('list', { name: 'Coding experience by the numbers' })).toBeInTheDocument();
+    expect(screen.getByText('106,203 Estimated lifetime lines of code across projects')).toBeInTheDocument();
+    expect(screen.getByText('500+ GitHub contributions')).toBeInTheDocument();
+    expect(screen.getByText('7 Years coding')).toBeInTheDocument();
+});

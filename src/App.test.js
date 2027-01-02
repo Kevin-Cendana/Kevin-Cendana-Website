@@ -91,9 +91,9 @@ test('loads all text sections when IntersectionObserver is unavailable', () => {
   expect(screen.getByRole('link', { name: 'Read case study for Mesoworks' })).toHaveAttribute('tabindex', '0');
  });
 
- test('provides direct pricing and email contact links without altering the inquiry form', () => {
+ test('keeps direct email and inquiry form while removing homepage pricing link', () => {
   const { container } = render(<App />);
-  expect(screen.getByRole('link', { name: /View services & pricing/ })).toHaveAttribute('href', 'https://services.kevincendana.com/');
+  expect(screen.queryByRole('link', { name: /View services & pricing/ })).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'kevincendana@outlook.com' })).toHaveAttribute('href', 'mailto:kevincendana@outlook.com');
   const form = container.querySelector('#contact form');
   expect(form).toHaveAttribute('method', 'POST');
