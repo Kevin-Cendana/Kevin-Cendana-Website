@@ -7,15 +7,26 @@ const stats = [
 ];
 
 const format = new Intl.NumberFormat('en-US');
-const durationMs = 1000; // One-third longer, with a deliberate slow finish.
+// Reach 90% in roughly 830 ms, then spend more than a second on the final 10%.
+const durationMs = 1900;
+const easing = fraction => 1 - Math.pow(1 - fraction, 4);
+const canAnimate = () => (
+    typeof window !== 'undefined' &&
+    typeof window.IntersectionObserver === 'function' &&
+    typeof window.requestAnimationFrame === 'function' &&
+    !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+);
 
 export default function HomeStats() {
     const strip = useRef(null);
-    const [progress, setProgress] = useState(1);
+    const [progress, setProgress] = useState(() => canAnimate() ? 0 : 1);
 
     useEffect(() => {
         const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-        if (reducedMotion?.matches || !window.IntersectionObserver || !strip.current) return;
+        if (!canAnimate() || !strip.current) {
+            setProgress(1);
+            return;
+        }
 
         let frame;
         let observer;
@@ -26,20 +37,26 @@ export default function HomeStats() {
             setProgress(1);
         };
         observer = new window.IntersectionObserver(entries => {
-            if (started || !entries.some(entry => entry.isIntersecting)) return;
+            if (started || !entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.5)) return;
             started = true;
             observer.disconnect();
-            if (reducedMotion?.matches) return;
-            let start;
+            if (reducedMotion?.matches) { finish(); return; }
+            let previousFrame;
+            let elapsed = 0;
             const tick = now => {
-                if (start === undefined) start = now;
-                const fraction = Math.min((now - start) / durationMs, 1);
-                setProgress(1 - Math.pow(1 - fraction, 3.6));
+                // Do not skip the dramatic finish if page assets stall a frame.
+                // Cap unusually long gaps, while staying time-based at normal frame rates.
+                if (previousFrame !== undefined) {
+                    elapsed += Math.min(50, Math.max(0, now - previousFrame));
+                }
+                previousFrame = now;
+                const fraction = Math.min(elapsed / durationMs, 1);
+                setProgress(easing(fraction));
                 if (fraction < 1) frame = window.requestAnimationFrame(tick);
             };
             setProgress(0);
             frame = window.requestAnimationFrame(tick);
-        }, { threshold: 0.15 });
+        }, { threshold: 0.5 });
         observer.observe(strip.current);
         const onMotionChange = event => {
             if (event.matches) finish();
