@@ -237,13 +237,13 @@
 }
 @media (max-width: 630px) {
     .home__bottom {
-        flex-basis: 62px;
+        flex-basis: 56px;
     }
     .home__stats {
         padding: 0 4px;
     }
     .home__stat-value {
-        font-size: 16.8px;
+        font-size: 15.1px;
     }
     .home__stat-label {
         font-size: 10px;
@@ -251,7 +251,7 @@
     }
     .home__stat {
         gap: 3px;
-        min-height: 37px;
+        min-height: 34px;
     }
 }
 @media (max-width: 300px) {
@@ -259,7 +259,7 @@
         padding: 0 2px;
     }
     .home__stat-value {
-        font-size: 15px;
+        font-size: 13.5px;
     }
     .home__stat-label {
         font-size: 9.5px;

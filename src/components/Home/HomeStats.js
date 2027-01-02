@@ -7,6 +7,7 @@ const stats = [
 ];
 
 const format = new Intl.NumberFormat('en-US');
+const durationMs = 1000; // One-third longer, with a deliberate slow finish.
 
 export default function HomeStats() {
     const strip = useRef(null);
@@ -32,8 +33,8 @@ export default function HomeStats() {
             let start;
             const tick = now => {
                 if (start === undefined) start = now;
-                const fraction = Math.min((now - start) / 750, 1);
-                setProgress(1 - Math.pow(1 - fraction, 3));
+                const fraction = Math.min((now - start) / durationMs, 1);
+                setProgress(1 - Math.pow(1 - fraction, 3.6));
                 if (fraction < 1) frame = window.requestAnimationFrame(tick);
             };
             setProgress(0);
@@ -60,7 +61,7 @@ export default function HomeStats() {
                             {format.format(stat.value)}{stat.suffix} {stat.accessible || stat.label}
                         </span>
                         <span className="home__stat-value" aria-hidden="true">
-                            {format.format(Math.round(stat.value * progress))}{stat.suffix}
+                            {format.format(Math.floor(stat.value * progress))}{stat.suffix}
                         </span>
                         <span className="home__stat-label" aria-hidden="true">{stat.label}</span>
                     </li>

@@ -77,7 +77,7 @@
     box-shadow: clamp(2px, 0.5vw, 5px) clamp(2px, 0.5vw, 5px) clamp(2px, 0.5vw, 4px) 0 rgba(0, 0, 0, 0.2);
     border-right: 2px solid var(--app-theme-color);
     border-bottom: 3px solid var(--app-theme-color);
-    border-radius: 7.5%;
+    border-radius: 5.25%;
     /* transform: translateY(10%); */
     overflow: hidden;
     filter: brightness(1.04) saturate(0.85) contrast(0.9);
@@ -176,7 +176,7 @@
     }
     .about__image-container {
         max-height: 250px;
-        border-radius: 12px;
+        border-radius: 8.4px;
         box-shadow: 8px 8px 8px rgba(0, 0, 0, 0.3);
         transform: none;
     }
