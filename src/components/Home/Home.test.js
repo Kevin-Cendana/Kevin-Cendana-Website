@@ -1,10 +1,11 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import Home from './Home';
+import useInView from '../../hooks/useInView';
 import { counterValueAtTime, RollingNumber } from './HomeStats';
 import { DarkModeContext } from '../../shared/DarkModeToggle/DarkModeContext';
 
-jest.mock('../../hooks/useInView', () => () => false);
+jest.mock('../../hooks/useInView', () => jest.fn(() => false));
 jest.mock('../../images/home_images/kc-no-bg.webp', () => 'home.webp');
 jest.mock('../../images/home_images/kc-no-bg.png', () => 'home.png');
 jest.mock('../../images/home_images/kc-hero-bg.webp', () => 'hero-background.webp');
@@ -75,4 +76,11 @@ test('only changed digits roll, including the three-digit carry', () => {
     rolling = [...container.querySelectorAll('.home__digit-slot--rolling')];
     expect(rolling.map(slot => slot.dataset.oldDigit)).toEqual(['1','9','9']);
     expect(rolling.map(slot => slot.textContent)).toEqual(['2','0','0']);
+});
+
+
+test('hero text can animate independently of image loading', () => {
+    renderHome();
+    expect(useInView).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({waitForMedia: false}));
+    expect(screen.getByAltText('Kevin Cendana Drawing')).toHaveAttribute('fetchpriority', 'high');
 });

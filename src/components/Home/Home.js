@@ -5,7 +5,7 @@
 
 // Libraries & Files
 import useInView from '../../hooks/useInView';      // Import custom hook to check if an element is in the viewport
-import React, { useRef, useState, useEffect } from 'react';    // Import React features
+import React, { useRef, useState } from 'react';    // Import React features
 import classNames from 'classnames';                // Import classnames for dynamic className assignment
 import { useDarkMode } from '../../shared/DarkModeToggle/DarkModeContext'; // Import custom hook for dark mode state
 import HomeStats from './HomeStats';
@@ -25,24 +25,27 @@ function Home() {
     // States: Dark mode, check if Home in view, and image based on dark mode
     const { isDarkMode } = useDarkMode();          // Get dark mode state
     const homeRef = useRef(null);                  // Create ref for home section
-    const isHomeInView = useInView(homeRef, { sectionName: 'home'});
+    const isHomeInView = useInView(homeRef, { sectionName: 'home', waitForMedia: false });
     const [imageSrc, setImageSrc] = useState(lightModeHomeImageWebp);
     const [heroBackgroundSrc, setHeroBackgroundSrc] = useState(heroBackgroundWebp);
+    const [imageReady, setImageReady] = useState(false);
+    const [backgroundReady, setBackgroundReady] = useState(false);
     
 
     // On error: Set imageSrc to PNG if WebP fails to load
     const handleError = () => {
-        setImageSrc(lightModeHomeImagePng);
+        if (imageSrc !== lightModeHomeImagePng) {
+            setImageReady(false);
+            setImageSrc(lightModeHomeImagePng);
+        }
     }
 
     const handleHeroBackgroundError = () => {
-        setHeroBackgroundSrc(heroBackgroundPng);
+        if (heroBackgroundSrc !== heroBackgroundPng) {
+            setBackgroundReady(false);
+            setHeroBackgroundSrc(heroBackgroundPng);
+        }
     }
-
-    // On mount: Update imageSrc when isDarkMode changes
-    useEffect(() => {
-        setImageSrc(lightModeHomeImageWebp);
-    }, [isDarkMode]); // Dependency array, re-run effect when isDarkMode changes
 
     // Determine the class for text container based on states
     const textContainerClass = classNames({      
@@ -81,15 +84,18 @@ function Home() {
                 {/* Right side of the Home section w/ drawing of me, darkens on dark mode*/}
                 <img src={imageSrc}
                     onError={handleError}
+                    onLoad={() => setImageReady(true)}
+                    fetchpriority="high"
                     alt='Kevin Cendana Drawing'
-                    className={`home-image ${isHomeInView ? 'animate-home-image' : ''}`}
+                    className={`home-image ${isHomeInView && imageReady ? 'animate-home-image' : ''}`}
                     draggable="false">
                 </img>
                 {/* Hero background image */}
                 <img src={heroBackgroundSrc}
                     onError={handleHeroBackgroundError}
+                    onLoad={() => setBackgroundReady(true)}
                     alt='Hero Background'
-                    className={`hero-background ${isHomeInView ? 'animate-hero-background' : ''}`}
+                    className={`hero-background ${isHomeInView && backgroundReady ? 'animate-hero-background' : ''}`}
                     draggable="false">
                 </img>
             </div>

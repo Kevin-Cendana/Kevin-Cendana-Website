@@ -85,14 +85,19 @@ describe('Projects media loading', () => {
         expect(activeVideo).not.toHaveAttribute('src');
     });
 
-    test('lazy-loads project images', () => {
+    test('defers image requests until the project section approaches', () => {
         const { container } = renderProjects();
         const projectImages = container.querySelectorAll('.project-media-picture img');
 
         expect(projectImages.length).toBeGreaterThan(0);
         projectImages.forEach((image) => {
             expect(image).toHaveAttribute('loading', 'lazy');
+            expect(image).not.toHaveAttribute('src');
+            expect(image).toHaveAttribute('data-src');
         });
+        const observer = observers.find(o => o.target === container.querySelector('#projects'));
+        act(() => observer.callback([{isIntersecting: true}]));
+        projectImages.forEach(image => expect(image).toHaveAttribute('src'));
     });
 
     test('shows each new project card with its live demo link', () => {
@@ -129,7 +134,9 @@ describe('Projects media loading', () => {
         });
     });
     test('adds the three missing projects using banner-free WebP assets and valid demo links without duplicates', () => {
-        renderProjects();
+        const {container} = renderProjects();
+        const observer = observers.find(o => o.target === container.querySelector('#projects'));
+        act(() => observer.callback([{isIntersecting: true}]));
 
         const projects = [
             ['Mesoworks', 'https://mesoworks.netlify.app/', 'mesoworks.webp'],

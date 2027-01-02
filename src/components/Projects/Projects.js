@@ -69,6 +69,7 @@ function Projects() {
     const [flippedProjects, setFlippedProjects] = useState({});
     const [activeProjectIndex, setActiveProjectIndex] = useState(0);
     const [areProjectHintsDismissed, setAreProjectHintsDismissed] = useState(false);
+    const [mediaNearby, setMediaNearby] = useState(() => typeof IntersectionObserver === 'undefined');
     const projectsRef = useRef(null);           // Ref to play animations when Projects section is in view
     const isProjectsInView = useInView(projectsRef, { threshold:[0.18], sectionName: "projects", waitForMedia: false});    //
     const projectsTop = classNames({
@@ -84,6 +85,21 @@ function Projects() {
     });
 
     const carouselRef = useRef(null);
+
+    // Keep all project titles, descriptions and links mounted. Attach image
+    // sources only when visitors approach the section, rather than relying on
+    // the browser's much wider built-in lazy-loading distance.
+    useEffect(() => {
+        if (mediaNearby || !projectsRef.current || typeof IntersectionObserver === 'undefined') return;
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                setMediaNearby(true);
+                observer.disconnect();
+            }
+        }, { rootMargin: '400px 0px' });
+        observer.observe(projectsRef.current);
+        return () => observer.disconnect();
+    }, [mediaNearby]);
 
     useEffect(() => {
         if (!isProjectsInView || areProjectHintsDismissed) return undefined;
@@ -183,8 +199,8 @@ function Projects() {
                             <div className="projects-tap-hint">
                                 <span className="projects-tap-animation" aria-hidden="true">
                                     <picture>
-                                        <source srcSet={tapAnimationWebp} type="image/webp" />
-                                        <img src={tapAnimationGif} alt="" loading="lazy" decoding="async" />
+                                        <source srcSet={mediaNearby ? tapAnimationWebp : undefined} type="image/webp" />
+                                        <img src={mediaNearby ? tapAnimationGif : undefined} alt="" loading="lazy" decoding="async" />
                                     </picture>
                                 </span>
                                 <span>tap for details</span>
@@ -192,8 +208,8 @@ function Projects() {
                             <div className="projects-swipe-hint">
                                 <span className="projects-swipe-animation" aria-hidden="true">
                                     <picture>
-                                        <source srcSet={swipeAnimationWebp} type="image/webp" />
-                                        <img src={swipeAnimationGif} alt="" loading="lazy" decoding="async" />
+                                        <source srcSet={mediaNearby ? swipeAnimationWebp : undefined} type="image/webp" />
+                                        <img src={mediaNearby ? swipeAnimationGif : undefined} alt="" loading="lazy" decoding="async" />
                                     </picture>
                                 </span>
                                 <span>swipe to explore</span>
@@ -240,12 +256,13 @@ function Projects() {
                                             isActive={index === activeProjectIndex}
                                         />
                                     ) : (
-                                        <picture className="project-media-picture">
+                                        <picture className={classNames("project-media-picture", { "project-media-picture--pending": !mediaNearby })}>
                                             {project.backupMedia && (
-                                                <source srcSet={project.mainMedia} type="image/webp" />
+                                                <source srcSet={mediaNearby ? project.mainMedia : undefined} data-srcset={project.mainMedia} type="image/webp" />
                                             )}
                                             <img
-                                                src={project.backupMedia || project.mainMedia}
+                                                src={mediaNearby ? project.backupMedia || project.mainMedia : undefined}
+                                                data-src={project.backupMedia || project.mainMedia}
                                                 alt={project.title}
                                                 className="project-media"
                                                 loading="lazy"

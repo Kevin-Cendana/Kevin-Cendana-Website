@@ -593,3 +593,7 @@
         }
     }
 }
+/* Keep the original aspect ratio and avoid a broken-image icon before preload. */
+.project-media-picture--pending img {
+    visibility: hidden;
+}
