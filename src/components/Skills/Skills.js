@@ -20,13 +20,20 @@ import creatingIcon from '../../images/skills_images/creating_icon.png';
 import creatingIconGif from '../../images/skills_images/creating_icon.gif';
 import creatingIconWebP from '../../images/skills_images/creating_icon.webp';
 
+// Prefetch motion only when the visitor has not requested reduced motion/data.
+const allowMotion = () => (
+    !(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) &&
+    !(typeof navigator !== 'undefined' && navigator.connection?.saveData)
+);
+
 // Skills Component
 function Skills() {
     // Refs and state
     const { isDarkMode } = useDarkMode();
     const skillsRef = useRef(null);
     const [supportsWebP, setSupportsWebP] = useState(false);
-    const [allImagesLoaded, setAllImagesLoaded] = useState(false); // New state to track if all images are loaded
+    const [allImagesLoaded, setAllImagesLoaded] = useState(false);
+    const [animationsAllowed, setAnimationsAllowed] = useState(allowMotion); // New state to track if all images are loaded
 
     // Determine if the skills section is in view
     const isSkillsInView = useInView(skillsRef, { threshold: [0.1], sectionName: 'skills' }) && allImagesLoaded; // Updated to consider allImagesLoaded
@@ -55,11 +62,23 @@ function Skills() {
         'dark-mode': isDarkMode 
     });
 
+    useEffect(() => {
+        const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+        const connection = navigator.connection;
+        const updatePreference = () => setAnimationsAllowed(allowMotion());
+        motion?.addEventListener?.('change', updatePreference);
+        connection?.addEventListener?.('change', updatePreference);
+        return () => {
+            motion?.removeEventListener?.('change', updatePreference);
+            connection?.removeEventListener?.('change', updatePreference);
+        };
+    }, []);
+
     // Only prefetch the animated icons when the skills section approaches
     // the viewport; the actual headings and copy do not depend on it.
     useEffect(() => {
         const section = skillsRef.current;
-        if (!section) return undefined;
+        if (!section || !animationsAllowed || allImagesLoaded) return undefined;
 
         let disposed = false;
         let started = false;
@@ -95,13 +114,13 @@ function Skills() {
                 startPrefetch();
                 observer.disconnect();
             }
-        }, { rootMargin: '500px 0px' });
+        }, { rootMargin: '180px 0px' });
         observer.observe(section);
         return () => {
             disposed = true;
             observer.disconnect();
         };
-    }, []);
+    }, [animationsAllowed, allImagesLoaded]);
 
     // Choose the right image format based on WebP support
     const getImageSource = (webP, gif) => supportsWebP ? webP : gif;
@@ -117,7 +136,7 @@ function Skills() {
                 <div className="skill-row-1">
                     {/* Category - Coding */}
                     <div className={skillsCategoryClassRight}>
-                        <HoverImage defaultImage={codingIcon} hoverImage={getImageSource(codingIconWebP, codingIconGif)} key={isSkillsInView} />        
+                        <HoverImage defaultImage={codingIcon} hoverImage={getImageSource(codingIconWebP, codingIconGif)} animate={animationsAllowed && allImagesLoaded} key={isSkillsInView} />        
                         <div className="skills-icon-header-wrapper">
                             <h2>Coding</h2>
                             <p>
@@ -128,7 +147,7 @@ function Skills() {
                     </div>
                     {/* Category - Creating */}
                     <div className={skillsCategoryClassRight}>
-                        <HoverImage defaultImage={creatingIcon} hoverImage={getImageSource(creatingIconWebP, creatingIconGif)} key={isSkillsInView} />
+                        <HoverImage defaultImage={creatingIcon} hoverImage={getImageSource(creatingIconWebP, creatingIconGif)} animate={animationsAllowed && allImagesLoaded} key={isSkillsInView} />
                         <div className = "skills-icon-header-wrapper">
                         <h2>Creating</h2>
                             <p>
@@ -141,7 +160,7 @@ function Skills() {
                 <div className="skill-row-2">
                     {/* Category - Competing */}
                     <div className={skillsCategoryClassLeft}>
-                        <HoverImage defaultImage={competingIcon} hoverImage={getImageSource(competingIconWebP, competingIconGif)} key={isSkillsInView} />
+                        <HoverImage defaultImage={competingIcon} hoverImage={getImageSource(competingIconWebP, competingIconGif)} animate={animationsAllowed && allImagesLoaded} key={isSkillsInView} />
                         <div className = "skills-icon-header-wrapper">
                             <h2>Competing</h2>
                             <p>
@@ -152,7 +171,7 @@ function Skills() {
                     </div>
                     {/* Category - Caring */}
                     <div className={skillsCategoryClassLeft}>
-                        <HoverImage defaultImage={caringIcon} hoverImage={getImageSource(caringIconWebP, caringIconGif)} key={isSkillsInView} />
+                        <HoverImage defaultImage={caringIcon} hoverImage={getImageSource(caringIconWebP, caringIconGif)} animate={animationsAllowed && allImagesLoaded} key={isSkillsInView} />
                         <div className = "skills-icon-header-wrapper">
                             <h2>Caring</h2>
                             <p>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import useInView from '../hooks/useInView';
 function HoverImage(props) {
-    const { defaultImage, hoverImage, playCount = 1, playOnce = true } = props;
+    const { defaultImage, hoverImage, playCount = 1, playOnce = true, animate = true } = props;
     const [currentImage, setCurrentImage] = useState(defaultImage);
     const [playCounter, setPlayCounter] = useState(0);
     const [animationDone, setAnimationDone] = useState(false);  // State to check if in view animation is done
@@ -11,7 +11,7 @@ function HoverImage(props) {
     // Function to handle mouse entering the image area
     const handleMouseEnter = () => {
       // The animation has to finish first (when it comes in view) before hovering again
-      if (animationDone) {
+      if (animate && animationDone) {
         setCurrentImage(hoverImage);
       }
     };
@@ -19,7 +19,7 @@ function HoverImage(props) {
     // Function to handle mouse leaving the image area
     const handleMouseLeave = () => {
       // The animation has to finish first (when it comes in view) before hovering again
-      if(animationDone) { 
+      if(animate && animationDone) { 
         setCurrentImage(defaultImage);
       }
     };
@@ -28,6 +28,12 @@ function HoverImage(props) {
     const startAnimation = useInView(imageRef, { playOnce });
   
     useEffect(() => {
+      if (!animate) {
+        setCurrentImage(defaultImage);
+        setPlayCounter(0);
+        setAnimationDone(false);
+        return undefined;
+      }
       if (startAnimation && playCounter < playCount) {
         setCurrentImage(hoverImage);
         let timer = setTimeout(() => {
@@ -44,7 +50,7 @@ function HoverImage(props) {
         setPlayCounter(0);
         setAnimationDone(false);
       }
-    }, [startAnimation, playCounter, playCount, hoverImage, defaultImage]);
+    }, [startAnimation, playCounter, playCount, hoverImage, defaultImage, animate]);
   
     return (
       <img 

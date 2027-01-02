@@ -64,7 +64,7 @@ test('keeps off-screen project video sources unloaded and the skill prefetch sep
     expect(image).toHaveAttribute('loading', 'lazy');
   });
   const skills = container.querySelector('#skills');
-  const prefetch = sectionObservers.find(observer => observer.target === skills && observer.options.rootMargin === '500px 0px');
+  const prefetch = sectionObservers.find(observer => observer.target === skills && observer.options.rootMargin === '180px 0px');
   expect(prefetch).toBeDefined();
   expect(skills.querySelectorAll('img[loading=lazy]')).toHaveLength(4);
 
@@ -100,3 +100,17 @@ test('loads all text sections when IntersectionObserver is unavailable', () => {
   expect(form).toHaveAttribute('action', 'https://api.web3forms.com/submit');
   expect(screen.getByLabelText('Message')).toBeRequired();
  });
+
+
+test('does not prefetch animated skill files when reduced motion is requested', () => {
+  const original = window.matchMedia;
+  window.matchMedia = jest.fn(() => ({ matches: true, addEventListener: jest.fn(), removeEventListener: jest.fn() }));
+  try {
+    const { container } = render(<App />);
+    const skills = container.querySelector('#skills');
+    expect(sectionObservers.find(observer => observer.target === skills && observer.options.rootMargin === '180px 0px')).toBeUndefined();
+    expect(skills.querySelectorAll('img[loading=lazy]')).toHaveLength(4);
+  } finally {
+    window.matchMedia = original;
+  }
+});
