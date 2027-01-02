@@ -265,3 +265,44 @@
         font-size: 9.5px;
     }
 }
+
+
+/* Game-show finish: outgoing digits drop out, incoming digits fall from above. */
+.home__rolling-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    line-height: 1.05;
+}
+.home__digit-slot {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    line-height: inherit;
+}
+.home__digit-current {
+    display: block;
+}
+.home__digit-slot--rolling::before {
+    content: attr(data-old-digit);
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    animation: homeDigitOut 270ms cubic-bezier(.22,.61,.36,1) both;
+}
+.home__digit-slot--rolling .home__digit-current {
+    animation: homeDigitIn 270ms cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes homeDigitOut {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(100%); opacity: 0; }
+}
+@keyframes homeDigitIn {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home__digit-slot--rolling::before { display: none; }
+    .home__digit-slot--rolling .home__digit-current { animation: none; }
+}

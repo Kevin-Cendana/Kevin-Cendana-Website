@@ -20,6 +20,30 @@ export function counterValueAtTime(value, elapsed, slowFinish = false) {
     return value - finalTicks + Math.min(finalTicks, Math.floor((elapsed - rampDurationMs) / finalTickMs));
 }
 
+// Separate digit slots keep unchanged digits still and preserve place value at carries.
+export function RollingNumber({ value, previousValue }) {
+    const current = format.format(value);
+    const previous = format.format(previousValue);
+    if (current.length !== previous.length) return current;
+    return (
+        <span className="home__rolling-number">
+            {Array.from(current).map((digit, index) => {
+                const oldDigit = previous[index];
+                const changed = digit !== oldDigit && /[0-9]/.test(digit);
+                return (
+                    <span
+                        key={index + ':' + digit + ':' + oldDigit}
+                        className={changed ? 'home__digit-slot home__digit-slot--rolling' : 'home__digit-slot'}
+                        data-old-digit={changed ? oldDigit : undefined}
+                    >
+                        <span className="home__digit-current">{digit}</span>
+                    </span>
+                );
+            })}
+        </span>
+    );
+}
+
 const canAnimate = () => (
     typeof window !== 'undefined' &&
     typeof window.IntersectionObserver === 'function' &&
@@ -30,6 +54,7 @@ const canAnimate = () => (
 export default function HomeStats() {
     const strip = useRef(null);
     const [displayTime, setDisplayTime] = useState(() => canAnimate() ? 0 : durationMs);
+    const [rollEnabled, setRollEnabled] = useState(false);
 
     useEffect(() => {
         const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -45,6 +70,7 @@ export default function HomeStats() {
             if (frame !== undefined) window.cancelAnimationFrame(frame);
             observer?.disconnect();
             setDisplayTime(durationMs);
+            setRollEnabled(false);
         };
         observer = new window.IntersectionObserver(entries => {
             if (started || !entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.5)) return;
@@ -63,6 +89,7 @@ export default function HomeStats() {
                 setDisplayTime(Math.min(elapsed, durationMs));
                 if (elapsed < durationMs) frame = window.requestAnimationFrame(tick);
             };
+            setRollEnabled(true);
             setDisplayTime(0);
             frame = window.requestAnimationFrame(tick);
         }, { threshold: 0.5 });
@@ -81,17 +108,22 @@ export default function HomeStats() {
     return (
         <div className="home__bottom" ref={strip}>
             <ul className="home__stats" aria-label="Coding experience by the numbers">
-                {stats.map(stat => (
+                {stats.map(stat => {
+                    const isCode = stat.label === 'Lines of code';
+                    const value = counterValueAtTime(stat.value, displayTime, isCode);
+                    const rolling = rollEnabled && isCode && displayTime >= rampDurationMs + finalTickMs;
+                    return (
                     <li className="home__stat" key={stat.label} title={stat.accessible || undefined}>
                         <span className="home__stat-sr">
                             {format.format(stat.value)}{stat.suffix} {stat.accessible || stat.label}
                         </span>
                         <span className="home__stat-value" aria-hidden="true">
-                            {format.format(counterValueAtTime(stat.value, displayTime, stat.label === 'Lines of code'))}{stat.suffix}
+                            {rolling ? <RollingNumber value={value} previousValue={value - 1} /> : format.format(value)}{stat.suffix}
                         </span>
                         <span className="home__stat-label" aria-hidden="true">{stat.label}</span>
                     </li>
-                ))}
+                    );
+                })}
             </ul>
         </div>
     );

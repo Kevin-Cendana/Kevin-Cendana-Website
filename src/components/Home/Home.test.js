@@ -1,7 +1,7 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import Home from './Home';
-import { counterValueAtTime } from './HomeStats';
+import { counterValueAtTime, RollingNumber } from './HomeStats';
 import { DarkModeContext } from '../../shared/DarkModeToggle/DarkModeContext';
 
 jest.mock('../../hooks/useInView', () => () => false);
@@ -61,4 +61,18 @@ test('the final five code counts advance individually over 1.6 seconds', () => {
     }
     expect(counterValueAtTime(500, 1900)).toBe(500);
     expect(counterValueAtTime(7, 1900)).toBe(7);
+});
+
+
+test('only changed digits roll, including the three-digit carry', () => {
+    const { container, rerender } = render(<RollingNumber value={106199} previousValue={106198} />);
+    expect(container.textContent).toBe('106,199');
+    let rolling = [...container.querySelectorAll('.home__digit-slot--rolling')];
+    expect(rolling).toHaveLength(1);
+    expect(rolling[0]).toHaveAttribute('data-old-digit', '8');
+    rerender(<RollingNumber value={106200} previousValue={106199} />);
+    expect(container.textContent).toBe('106,200');
+    rolling = [...container.querySelectorAll('.home__digit-slot--rolling')];
+    expect(rolling.map(slot => slot.dataset.oldDigit)).toEqual(['1','9','9']);
+    expect(rolling.map(slot => slot.textContent)).toEqual(['2','0','0']);
 });
