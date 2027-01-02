@@ -79,6 +79,7 @@ export default function HomeStats() {
             if (reducedMotion?.matches) { finish(); return; }
             let previousFrame;
             let elapsed = 0;
+            let previousValues = stats.map(() => 0);
             const tick = now => {
                 // Do not skip the dramatic finish if page assets stall a frame.
                 // Cap unusually long gaps, while staying time-based at normal frame rates.
@@ -86,7 +87,12 @@ export default function HomeStats() {
                     elapsed += Math.min(50, Math.max(0, now - previousFrame));
                 }
                 previousFrame = now;
-                setDisplayTime(Math.min(elapsed, durationMs));
+                const time = Math.min(elapsed, durationMs);
+                const values = stats.map(stat => counterValueAtTime(stat.value, time, stat.label === 'Lines of code'));
+                if (values.some((value, index) => value !== previousValues[index])) {
+                    previousValues = values;
+                    setDisplayTime(time);
+                }
                 if (elapsed < durationMs) frame = window.requestAnimationFrame(tick);
             };
             setRollEnabled(true);

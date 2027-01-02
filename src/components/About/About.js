@@ -13,7 +13,7 @@ import '../../AppColors.css';
 import '../../normalize.css'; // Import CSS to normalize styles across browsers
 import AboutPortraitStill from '../../images/about_images/kevin-lofi-still.png';
 import AboutPortraitStillWebp from '../../images/about_images/kevin-lofi-still.webp';
-import AboutPortraitVideoWebM from '../../images/about_images/kevin-lofi.webm';
+import AboutPortraitVideoWebM from '../../images/about_images/kevin-lofi-silent.webm';
 import AboutPortraitVideoMp4 from '../../images/about_images/kevin-lofi.mp4';
 
 // About Section Component
@@ -183,7 +183,7 @@ function About() {
                                 onPlaying={() => setIsPortraitVideoPlaying(true)}
                                 onError={() => setPortraitVideoFailed(true)}
                             >
-                                <source src={AboutPortraitVideoWebM} type='video/webm; codecs="vp9, opus"' />
+                                <source src={AboutPortraitVideoWebM} type='video/webm; codecs="vp9"' />
                                 <source src={AboutPortraitVideoMp4} type="video/mp4" />
                             </video>
                         )}

@@ -4,7 +4,7 @@ import About from './About';
 import { DarkModeContext } from '../../shared/DarkModeToggle/DarkModeContext';
 
 jest.mock('../../hooks/useInView', () => () => false);
-jest.mock('../../images/about_images/kevin-lofi.webm', () => 'portrait.webm');
+jest.mock('../../images/about_images/kevin-lofi-silent.webm', () => 'portrait.webm');
 jest.mock('../../images/about_images/kevin-lofi.mp4', () => 'portrait.mp4');
 
 const observers = [];
@@ -71,7 +71,7 @@ test('loads and plays the portrait inline when About enters view', async () => {
         type: source.type,
         src: source.getAttribute('src')
     }))).toEqual([
-        { type: 'video/webm; codecs="vp9, opus"', src: 'portrait.webm' },
+        { type: 'video/webm; codecs="vp9"', src: 'portrait.webm' },
         { type: 'video/mp4', src: 'portrait.mp4' }
     ]);
 
